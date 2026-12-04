@@ -47,6 +47,9 @@ jobs:
           FLAGS=""
           if [ "${{ inputs.no_llm }}" = "true" ] || [ -z "$ANTHROPIC_API_KEY" ]; then FLAGS="--no-llm"; fi
           catalyst-agent run $FLAGS
+      - name: Show run report on the Actions page
+        if: always()
+        run: test -f outputs/run_report.md && cat outputs/run_report.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Commit snapshot and outputs
         run: |
           git config user.name "github-actions[bot]"

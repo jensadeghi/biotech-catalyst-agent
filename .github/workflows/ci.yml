@@ -61,6 +61,9 @@ jobs:
         run: |
           set -o pipefail
           catalyst-agent run $SCOPE $LLM 2>&1 | tee run.log || echo "exit $?" > run.failed
+      - name: Show run report on the Actions page
+        if: always()
+        run: test -f outputs/run_report.md && cat outputs/run_report.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Publish to ci-smoke-output
         if: always()
         run: |
