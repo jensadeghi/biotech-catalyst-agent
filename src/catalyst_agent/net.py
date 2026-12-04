@@ -36,7 +36,8 @@ class TokenBucket:
 
 class HttpError(RuntimeError):
     def __init__(self, url: str, status: int, body: str = ""):
-        super().__init__(f"HTTP {status} for {url}: {body[:200]}")
+        snippet = "" if body.lstrip()[:1] == "<" else " ".join(body.split())[:200]   # HTML error pages say nothing useful
+        super().__init__(f"HTTP {status} for {url}" + (f": {snippet}" if snippet else ""))
         self.url, self.status = url, status
 
 

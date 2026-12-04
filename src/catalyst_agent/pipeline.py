@@ -128,7 +128,7 @@ def run(opts: RunOptions | None = None) -> tuple[Snapshot, list, dict]:
             notes += resolve(companies, edgar.load_ticker_map(http))
         except Exception as e:   # without SEC, companies named only by ticker cannot be searched elsewhere either
             notes.append(f"SEC ticker map unavailable ({type(e).__name__}: {e}); SEC filers without a watchlist name are skipped")
-            log.exception("SEC ticker map failed")
+            log.error("SEC ticker map failed: %s", e)
             if prev:   # reuse last run's resolution
                 known = {c.ticker: c for c in prev.companies}
                 for c in companies:

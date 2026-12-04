@@ -18,8 +18,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt && pip install -e .
       - run: pytest -q
@@ -38,8 +38,8 @@ jobs:
       NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
       TICKERS: PLSE,MNKD,ADMA,AXSM,GKOS,BSX,ARGX,ALNY
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt && pip install -e .
       - name: Pick scope
@@ -58,11 +58,13 @@ jobs:
         run: catalyst-agent bootstrap $SCOPE 2>&1 | tee bootstrap.log
       - name: Run pipeline
         continue-on-error: true
-        run: catalyst-agent run $SCOPE $LLM 2>&1 | tee run.log
+        run: |
+          set -o pipefail
+          catalyst-agent run $SCOPE $LLM 2>&1 | tee run.log || echo "exit $?" > run.failed
       - name: Publish to ci-smoke-output
         if: always()
         run: |
-          mkdir -p /tmp/pub && cp -r outputs tests/fixtures/real sponsors.yaml *.log /tmp/pub/ 2>/dev/null || true
+          mkdir -p /tmp/pub && cp -r outputs tests/fixtures/real sponsors.yaml *.log run.failed /tmp/pub/ 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin ci-smoke-output || true
@@ -76,4 +78,4 @@ jobs:
       - name: Fail if the real-data run crashed
         run: |
           test -f /tmp/pub/run.log || { echo "::error::no run.log"; exit 1; }
-          if grep -q "^Traceback" /tmp/pub/run.log; then echo "::error::pipeline run crashed, see ci-smoke-output/run.log"; exit 1; fi
+          if [ -f /tmp/pub/run.failed ]; then echo "::error::pipeline run crashed, see ci-smoke-output/run.log"; exit 1; fi
