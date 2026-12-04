@@ -68,7 +68,16 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          if [ "$FULL" = 1 ]; then . scripts/ci_llm_auth.sh; [ "$LLM_AUTH" = none ] && LLM=--no-llm; fi
+          if [ "$FULL" = 1 ]; then
+            for v in WIF_RULE_ID WIF_ORG_ID WIF_SERVICE_ACCOUNT_ID WIF_WORKSPACE_ID API_KEY_SECRET; do
+              if [ -n "${!v}" ]; then echo "$v: set"; else echo "$v: not set"; fi
+            done | tee llm_auth.log
+            . scripts/ci_llm_auth.sh > >(tee -a llm_auth.log) 2>&1
+            echo "LLM_AUTH=$LLM_AUTH" | tee -a llm_auth.log
+            # A full run is the one that pays for the LLM steps; without credentials, stop instead of
+            # spending hours on a run that skips them.
+            if [ "$LLM_AUTH" = none ]; then echo "exit no-llm-credentials" > run.failed; touch run.log; exit 0; fi
+          fi
           catalyst-agent run $SCOPE $LLM 2>&1 | tee run.log || echo "exit $?" > run.failed
       - name: Show run report on the Actions page
         if: always()
