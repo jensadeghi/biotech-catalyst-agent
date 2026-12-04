@@ -57,3 +57,23 @@ def test_sponsor_auto_accept_from_real_bootstrap():
     assert auto_accept("Argenx", "argenx")
     assert auto_accept("Mannkind", "Mannkind Corporation")
     assert not auto_accept("Alnylam Pharmaceuticals", "University of Alnylam")
+
+
+def test_openfda_real_drugsfda_alnylam():
+    from catalyst_agent.sources import openfda
+    data = load("openfda_drugsfda.json")
+    assert {a["sponsor_name"] for a in data["results"]} == {"ALNYLAM PHARMS INC"}
+    assert all(openfda.same_company("Alnylam Pharmaceuticals", a["sponsor_name"]) for a in data["results"])
+    acts = openfda.parse_drugsfda(data, "ALNY", date(2024, 12, 1))
+    amvuttra = [a for a in acts if a.product == "AMVUTTRA"]
+    # The March 2025 efficacy supplement (ATTR cardiomyopathy) is kept; the same month's labeling supplement is not
+    assert [(a.action, a.date) for a in amvuttra] == [("Supplement 6 approved (Efficacy)", date(2025, 3, 20))]
+
+
+def test_openfda_real_pma_routine_supplements_dropped():
+    from catalyst_agent.sources import openfda
+    data = load("openfda_pma.json")
+    assert all(openfda.same_company("Boston Scientific", r["applicant"]) for r in data["results"])
+    kinds = {r.get("supplement_type") for r in data["results"]}
+    assert "30-Day Notice" in kinds and "Real-Time Process" in kinds
+    assert openfda.parse_pma(data, "BSX", date(2024, 12, 1)) == []   # no panel-track or original PMA in this sample

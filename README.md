@@ -21,7 +21,36 @@ This project does that work on a schedule and writes down only what it can sourc
 
 ## Sample output
 
-_Filled in from the first real run; see `outputs/` for the full files._
+Excerpts from a real run on 4 December 2026 over eight of the tickers (PLSE, MNKD, ADMA, AXSM, GKOS, BSX, ARGX, ALNY), run without the LLM steps. Nothing below is hand-edited. Company-guided dates with quotes are added once the LLM steps run.
+
+> As of 2026-12-04 · 8 companies · 79 tracked trials · On track: 25 · At risk: 11 · Overdue: 6 · Unknown: 37
+
+**Trials needing attention** (from `calendar.md`)
+
+| Ticker | Trial | Phase | Rating | Why |
+| --- | --- | --- | --- | --- |
+| PLSE | [NCT07018596](https://clinicaltrials.gov/study/NCT07018596) NS-PFA Catheter Ablation of Paroxysmal Atrial Fibrillation With the Pulse Biosc… | NA | Overdue | Primary completion 2026-10 has passed but the status is still recruiting |
+| GKOS | [NCT05966493](https://clinicaltrials.gov/study/NCT05966493) A Study to Evaluate the Safety and Efficacy of NEXAGON® (Lufepirsen Ophthalmic… | Ph2 | Overdue | Primary completion 2025-12 has passed but the status is still recruiting |
+| ALNY | [NCT06679946](https://clinicaltrials.gov/study/NCT06679946) A Study to Evaluate Vutrisiran in Patients With Transthyretin Amyloidosis With… | Ph3 | At risk | Still enrolling with 16 months to primary completion, but the primary endpoint needs 36 months of follow-up |
+| BSX | [NCT06510556](https://clinicaltrials.gov/study/NCT06510556) Feasibility Study of the FARAFLEX Mapping and PFA System | NA | At risk | Still enrolling with 2 months to primary completion, but the primary endpoint needs 12 months of follow-up |
+
+**Registry-implied readouts** (primary completion + 3 months)
+
+| Expected topline | Ticker | Trial | Phase | Status | Rating |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12 | ARGX | [NCT06742190](https://clinicaltrials.gov/study/NCT06742190) A Study to Assess the Efficacy and Safety of Empasiprubart Versus IVI… | Ph3 | active not recruiting | On track |
+| 2027-04 | BSX | [NCT07187115](https://clinicaltrials.gov/study/NCT07187115) A Global Study Comparing Pulsed Field Ablation With Electrographic Fl… | NA | active not recruiting | On track |
+| 2028-03 | BSX | [NCT04394546](https://clinicaltrials.gov/study/NCT04394546) CHAMPION-AF Clinical Trial | NA | active not recruiting | On track |
+| 2028-03 | ALNY | [NCT07223203](https://clinicaltrials.gov/study/NCT07223203) TRITON-PN: A Study to Evaluate the Efficacy and Safety of Nucresiran… | Ph3 | recruiting | Unknown |
+
+**FDA actions** (openFDA, last 24 months; routine labeling and manufacturing supplements left out)
+
+| Ticker | Product | Action | Date |
+| --- | --- | --- | --- |
+| MNKD | AFREZZA (BLA022472) | Supplement 29 approved (Efficacy) | 2026-05-29 |
+| ARGX | VYVGART HYTRULO (BLA761304) | Supplement 18 approved (Efficacy) | 2026-05-08 |
+| BSX | WATCHMAN FLX (P130013/S074) | Panel Track: approved | 2025-07-16 |
+| ALNY | AMVUTTRA (NDA215515) | Supplement 6 approved (Efficacy) | 2025-03-20 |
 
 ## What it produces
 
