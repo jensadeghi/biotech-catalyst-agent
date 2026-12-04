@@ -112,6 +112,7 @@ cp .env.example .env    # then fill it in
 | --- | --- |
 | `SEC_USER_AGENT` | SEC refuses automated requests without a name and contact address, e.g. `Jane Doe alias@example.com`. Any working alias is fine. Required: SEC refused a GitHub no-reply address |
 | `ANTHROPIC_API_KEY` | Date extraction and trial summaries. Without it, run with `--no-llm` |
+| `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_IDENTITY_TOKEN_FILE` | Keyless alternative to the API key (workload identity federation); the SDK uses these when no API key is set. The rule ID starts with `fdrl_` |
 | `OPENFDA_API_KEY` | Optional; raises openFDA's daily limit |
 | `NCBI_API_KEY` | Optional; raises PubMed's limit from 3 to 10 requests/second |
 
