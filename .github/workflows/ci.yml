@@ -74,6 +74,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin ci-smoke-output || true
+          # the capture step rewrote tracked fixtures; drop working-tree changes (already copied) so the switch works
+          git reset -q --hard && git clean -fdq
           git switch --orphan smoke-tmp
           git rm -rf --cached . >/dev/null 2>&1 || true
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
