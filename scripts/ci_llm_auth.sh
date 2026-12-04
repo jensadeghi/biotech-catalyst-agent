@@ -47,7 +47,7 @@ if [ -n "$WIF_RULE_ID" ] && [ -n "$WIF_ORG_ID" ]; then
       # GitHub's OIDC token lasts about 5 minutes and the SDK rereads the file on every exchange,
       # so keep it fresh for the length of the run.
       ( while sleep 240; do _oidc_fetch || true; done ) >/dev/null 2>&1 &
-      echo "LLM auth: workload identity federation"
+      echo "LLM auth: workload identity federation (rule ${WIF_RULE_ID:0:9}..., ref $GITHUB_REF)"
     else
       echo "::warning::Workload identity exchange failed: $(grep -E 'Error|error' "$RUNNER_TEMP/llm_auth.err" 2>/dev/null | tail -1 | cut -c1-1200)"
       # The token's public claims are what the federation rule is matched against.
