@@ -1,1 +1,118 @@
 # biotech-catalyst-agent
+
+A catalyst calendar and change tracker for about 210 biotech and medtech companies, built only on public primary sources: ClinicalTrials.gov, SEC EDGAR, openFDA and PubMed.
+
+## The problem it solves
+
+A healthcare analyst covering a few hundred names has to know, for each one, when the next readout or FDA decision is, whether the trials behind it are actually on schedule, and what quietly changed since last month. Today that means:
+
+- reading every 8-K and earnings release for guidance like "topline data in the first half of 2027";
+- checking ClinicalTrials.gov records by hand, where sponsors move primary completion dates, cut enrollment targets or reword endpoints without a press release;
+- comparing what management says against what the registry implies, and noticing when the two drift apart.
+
+Nobody does this for 200 names every month, so slips are found late, usually on the day the stock moves.
+
+This project does that work on a schedule and writes down only what it can source:
+
+1. **Company-guided dates.** It reads new press-release exhibits (8-K Ex. 99, 6-K) and has a model pull out PDUFA, topline and AdComm dates. Every date must come with a sentence that appears word for word in the release; dates without one are dropped and logged.
+2. **Registry-implied dates.** For each tracked trial, the expected topline is the registry's primary completion date plus a configurable lag (3 months).
+3. **An On track / At risk / Overdue / Unknown rating per trial,** with the reason spelled out: completion date passed while still recruiting; less time left than the endpoint's follow-up; slipped against the first date we saw; enrollment target cut; or company-reported enrollment pace too slow to finish.
+4. **A diff against last month:** date slips and pull-ins, status changes, withdrawals, endpoint and arm edits, enrollment changes, new or moved guidance, new FDA approvals, new PubMed papers that cite the trial.
+
+## Sample output
+
+_Filled in from the first real run; see `outputs/` for the full files._
+
+## What it produces
+
+| File | What it is |
+| --- | --- |
+| `outputs/calendar.md` | Company-guided catalysts by month (with the quote and link), trials needing attention, and registry-implied readouts for the next 24 months |
+| `outputs/calendar.json` | The same data, machine-readable |
+| `outputs/changes.md` | Everything that changed since the previous run, grouped by severity |
+| `outputs/run_report.md` | Counts, HTTP requests per host, LLM tokens and spend, and items that need a human look |
+| `data/snapshots/*.json.gz` | One dated snapshot per run; the diff is computed between consecutive snapshots |
+
+An MCP server exposes the latest snapshot to any MCP client:
+
+- `get_catalysts(ticker)`: guided and registry-implied catalysts, ratings and FDA actions for one ticker
+- `get_changes(since_date)`: every change detected since a date
+- `get_trial(nct_id)`: one trial's record, baseline, rating with reasons, expected readout, summary and PubMed IDs
+
+## How it works
+
+```
+watchlist.yaml ──> resolve tickers (SEC company_tickers.json)
+                      │
+       ┌──────────────┼───────────────────┬──────────────────┐
+  SEC EDGAR       ClinicalTrials.gov    openFDA            PubMed
+  8-K / 6-K       by lead sponsor       drugsfda + PMA     by NCT ID
+  press releases  (sponsors.yaml)       approvals          (after completion)
+       │              │
+  LLM extraction   tier scope, baseline,
+  + quote check    rating, 3-bullet summary
+       └──────┬───────┘
+          snapshot ──diff vs previous──> calendar.md / .json, changes.md, run_report.md
+```
+
+Design choices worth knowing:
+
+- **Every company-guided date is quoted.** The model returns the supporting sentence; the code checks it against the release text after normalizing punctuation and whitespace, and drops anything it cannot find.
+- **Registry dates are labelled as estimates,** never mixed with guidance. When both exist for a trial, the calendar shows the gap in months.
+- **Baselines are the first values seen,** so a trial that slips three times in small steps still shows the full slip.
+- **Large caps are scoped to Phase 3 and pivotal device studies completing within 36 months;** small and mid caps keep every active interventional trial. Both rules live in `config.yaml`.
+- **Sponsor matching is exact.** `catalyst-agent bootstrap` lists the lead-sponsor names ClinicalTrials.gov uses for each company and pre-accepts obvious matches into `sponsors.yaml` for a one-time review. Permanent fixes go in `sponsor_overrides.yaml`.
+- **Rate limits are enforced per host:** one shared 8 requests/second budget across both SEC hosts (SEC's cap is 10), 1/s for ClinicalTrials.gov, 3/s for openFDA and PubMed. Filing documents never change, so they are cached on disk.
+- **LLM cost is bounded.** Press releases only go to the model if they mention a catalyst keyword; each filing is read once; large runs use the Message Batches API at half price; a per-run spend cap defers the rest to the next run. Trial summaries are regenerated only when the registry record changes.
+- **A source outage is not a change.** If a company's ClinicalTrials.gov fetch fails, its trials carry over from the last snapshot instead of showing as dropped.
+
+## Setup
+
+Requires Python 3.11+.
+
+```bash
+git clone https://github.com/jensadeghi/biotech-catalyst-agent && cd biotech-catalyst-agent
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt && pip install -e .
+cp .env.example .env    # then fill it in
+```
+
+`.env`:
+
+| Variable | Needed for |
+| --- | --- |
+| `SEC_USER_AGENT` | Required. SEC asks automated clients to identify themselves, e.g. `Jane Doe jane@example.com` |
+| `ANTHROPIC_API_KEY` | Date extraction and trial summaries. Without it, run with `--no-llm` |
+| `OPENFDA_API_KEY` | Optional; raises openFDA's daily limit |
+| `NCBI_API_KEY` | Optional; raises PubMed's limit from 3 to 10 requests/second |
+
+Model names, scope rules, rate limits and the spend cap are in `config.yaml`.
+
+## Running it
+
+```bash
+catalyst-agent bootstrap                 # once: resolve tickers and write sponsors.yaml for review
+catalyst-agent run                       # full run over the watchlist
+catalyst-agent run --tickers PLSE,MNKD   # a subset
+catalyst-agent run --no-llm              # registry, SEC and FDA only
+catalyst-agent mcp                       # MCP server over stdio
+pytest                                   # tests
+```
+
+To use the MCP server from Claude Desktop or Claude Code, add:
+
+```json
+{"mcpServers": {"catalysts": {"command": "catalyst-agent", "args": ["mcp"], "cwd": "/path/to/biotech-catalyst-agent"}}}
+```
+
+## Scheduled runs
+
+`.github/workflows/catalysts.yml` runs on the 1st of each month at 11:00 UTC and on demand, then commits the new snapshot and outputs. Add `SEC_USER_AGENT` and `ANTHROPIC_API_KEY` (and optionally `OPENFDA_API_KEY`, `NCBI_API_KEY`) under Settings → Secrets and variables → Actions.
+
+`.github/workflows/ci.yml` runs the tests on every push, then a real-data smoke run on eight tickers. Put `[full-run]` in a commit message, or start it by hand with "full", to smoke-test the whole watchlist.
+
+## Limits
+
+- Guidance is only as current as the company's last 8-K or 6-K press release. Companies that announce only on their IR site, and private companies, are covered through the registry and FDA only.
+- Primary completion plus a fixed lag is a rough readout estimate; event-driven trials and trials with long follow-up vary widely.
+- Enrollment pace uses company-reported numbers; ClinicalTrials.gov shows only the target until enrollment closes.
