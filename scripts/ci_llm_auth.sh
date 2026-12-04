@@ -26,7 +26,12 @@ _oidc_fetch() {
 _trim() { printf '%s' "$1" | tr -d '[:space:]'; }
 WIF_RULE_ID=$(_trim "$WIF_RULE_ID"); WIF_ORG_ID=$(_trim "$WIF_ORG_ID")
 WIF_SERVICE_ACCOUNT_ID=$(_trim "$WIF_SERVICE_ACCOUNT_ID"); WIF_WORKSPACE_ID=$(_trim "$WIF_WORKSPACE_ID")
-case "$WIF_RULE_ID" in ""|fdrl_*) ;; *) echo "::warning::ANTHROPIC_FEDERATION_RULE_ID should start with fdrl_ (the rule's ID, not its name); it has ${#WIF_RULE_ID} characters";; esac
+# Pull the ID out of a pasted line such as `"fdrl_..."` or `Rule ID: fdrl_...`.
+_pick() { local id; id=$(printf '%s' "$1" | grep -oE "$2[A-Za-z0-9_-]+" | head -1); printf '%s' "${id:-$1}"; }
+WIF_RULE_ID=$(_pick "$WIF_RULE_ID" fdrl_); WIF_SERVICE_ACCOUNT_ID=$(_pick "$WIF_SERVICE_ACCOUNT_ID" svac_)
+WIF_ORG_ID=$(_pick "$WIF_ORG_ID" '[0-9a-fA-F]{8}-[0-9a-fA-F-]{27}'); WIF_ORG_ID=${WIF_ORG_ID//\"/}
+# Show only the first 5 characters (the ID type, e.g. svac_ or fdis_) so a wrong paste is easy to spot.
+case "$WIF_RULE_ID" in ""|fdrl_*) ;; *) echo "::warning::ANTHROPIC_FEDERATION_RULE_ID should start with fdrl_ (the rule's ID); it starts with '${WIF_RULE_ID:0:5}' and has ${#WIF_RULE_ID} characters";; esac
 case "$WIF_SERVICE_ACCOUNT_ID" in ""|svac_*) ;; *) echo "::warning::ANTHROPIC_SERVICE_ACCOUNT_ID should start with svac_";; esac
 
 if [ -n "$WIF_RULE_ID" ] && [ -n "$WIF_ORG_ID" ]; then
