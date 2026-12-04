@@ -22,6 +22,13 @@ _oidc_fetch() {
     && mv "$ANTHROPIC_IDENTITY_TOKEN_FILE.tmp" "$ANTHROPIC_IDENTITY_TOKEN_FILE"
 }
 
+# Pasted IDs often carry stray spaces or newlines.
+_trim() { printf '%s' "$1" | tr -d '[:space:]'; }
+WIF_RULE_ID=$(_trim "$WIF_RULE_ID"); WIF_ORG_ID=$(_trim "$WIF_ORG_ID")
+WIF_SERVICE_ACCOUNT_ID=$(_trim "$WIF_SERVICE_ACCOUNT_ID"); WIF_WORKSPACE_ID=$(_trim "$WIF_WORKSPACE_ID")
+case "$WIF_RULE_ID" in ""|fdrl_*) ;; *) echo "::warning::ANTHROPIC_FEDERATION_RULE_ID should start with fdrl_ (the rule's ID, not its name); it has ${#WIF_RULE_ID} characters";; esac
+case "$WIF_SERVICE_ACCOUNT_ID" in ""|svac_*) ;; *) echo "::warning::ANTHROPIC_SERVICE_ACCOUNT_ID should start with svac_";; esac
+
 if [ -n "$WIF_RULE_ID" ] && [ -n "$WIF_ORG_ID" ]; then
   if [ -z "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then
     echo "::warning::Workload identity is configured but this job cannot request an OIDC token (id-token: write missing)"
