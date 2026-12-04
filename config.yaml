@@ -1,0 +1,57 @@
+# biotech-catalyst-agent settings. Everything tunable lives here; secrets live in .env / Actions secrets.
+
+llm:
+  # Model names. Both steps use the same model by choice (2026-12-04).
+  extract_model: claude-sonnet-5-5
+  summary_model: claude-sonnet-5-5
+  effort: medium            # low | medium | high
+  mode: batch               # batch (50% off, async) | direct
+  direct_below: 15          # requests below this count go direct even in batch mode
+  batch_max_wait_minutes: 300
+  max_press_release_chars: 60000   # longer releases are cut and the cut is logged in run_report.md
+  # USD per million tokens, used for the spend cap and the run report (list prices, Dec 2026).
+  prices:
+    claude-sonnet-5-5: {input: 2.00, output: 10.00}
+    claude-haiku-5-5: {input: 0.10, output: 0.50}
+    claude-opus-5-5: {input: 4.00, output: 20.00}
+  max_spend_usd_per_run: 40.0      # work past the cap waits for the next run
+  # Press releases only go to the model when they mention one of these (case-insensitive).
+  release_keywords: [PDUFA, topline, top-line, readout, read-out, data, results, enrollment, enrolment,
+    enrolled, advisory committee, AdCom, NDA, BLA, sNDA, sBLA, PMA, 510(k), De Novo, approval, approved,
+    pivotal, Phase 3, Phase 2, primary endpoint, primary completion, submission, CRL, complete response]
+
+trials:
+  active_statuses: [NOT_YET_RECRUITING, RECRUITING, ENROLLING_BY_INVITATION, ACTIVE_NOT_RECRUITING]
+  recent_completed_months: 12      # SMID: keep trials completed within this window
+  large_cap:
+    phases: [PHASE3]               # Phase 2/3 trials come back as [PHASE2, PHASE3], so they count
+    pivotal_device_min_enrollment: 100   # phase "NA" interventional device studies at or above this size
+    primary_completion_within_months: 36
+  smid:
+    interventional_only: true
+  readout_lag_months: 3            # registry-implied topline = primary completion + this lag
+  slip_flag_months: 3              # company date vs registry date disagreement that gets flagged
+  pace_margin: 1.25                # required enrollment pace above observed pace by this factor = At risk
+
+sec:
+  requests_per_second: 8           # SEC cap is 10/s
+  backfill_days: 183               # first run looks back this far
+  press_release_items: ["7.01", "8.01", "2.02"]
+  forms: ["8-K", "8-K/A", "6-K"]
+
+ctgov:
+  requests_per_second: 1
+  page_size: 1000
+
+openfda:
+  requests_per_second: 3
+  lookback_months: 24
+
+pubmed:
+  requests_per_second: 3
+  # Only trials whose primary completion has passed are checked for publications.
+
+paths:
+  snapshots: data/snapshots
+  cache: data/cache
+  outputs: outputs

@@ -1,0 +1,57 @@
+name: catalysts
+
+# Monthly run on the 1st at 11:00 UTC (6 AM Eastern), plus a manual button.
+on:
+  schedule:
+    - cron: "0 11 1 * *"
+  workflow_dispatch:
+    inputs:
+      no_llm:
+        description: "Skip the LLM steps"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalysts
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+      NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt && pip install -e .
+      - name: Restore document cache
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: sec-docs-${{ github.run_id }}
+          restore-keys: sec-docs-
+      - name: Check secrets
+        run: |
+          test -n "$SEC_USER_AGENT" || { echo "::error::Add the SEC_USER_AGENT secret ('Name email')"; exit 1; }
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "::warning::ANTHROPIC_API_KEY not set; running without LLM steps"; fi
+      - name: Run
+        run: |
+          FLAGS=""
+          if [ "${{ inputs.no_llm }}" = "true" ] || [ -z "$ANTHROPIC_API_KEY" ]; then FLAGS="--no-llm"; fi
+          catalyst-agent run $FLAGS
+      - name: Commit snapshot and outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshots outputs
+          git diff --cached --quiet && exit 0
+          git commit -m "Catalyst run $(date -u +%F)"
+          git push

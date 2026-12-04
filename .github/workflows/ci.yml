@@ -1,0 +1,75 @@
+name: ci
+
+on:
+  push:
+    branches-ignore: [ci-smoke-output]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Run the whole watchlist instead of the smoke subset"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+
+  # Runs the real pipeline against the live sources on a few tickers and publishes what it produced to the
+  # ci-smoke-output branch, so a run can be inspected without downloading artifacts.
+  smoke:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'biotech-catalyst-agent github.com/jensadeghi/biotech-catalyst-agent' }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+      NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+      TICKERS: PLSE,MNKD,ADMA,AXSM,GKOS,BSX,ARGX,ALNY
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt && pip install -e .
+      - name: Pick scope
+        run: |
+          if [ "${{ inputs.full }}" = "true" ] || git log -1 --pretty=%B | grep -q "\[full-run\]"; then
+            echo "SCOPE=" >> "$GITHUB_ENV"
+          else
+            echo "SCOPE=--tickers $TICKERS" >> "$GITHUB_ENV"
+          fi
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "LLM=--no-llm" >> "$GITHUB_ENV"; fi
+      - name: Capture real fixtures
+        continue-on-error: true
+        run: python scripts/capture_fixtures.py PLSE 2>&1 | tee capture.log
+      - name: Bootstrap sponsors
+        continue-on-error: true
+        run: catalyst-agent bootstrap $SCOPE 2>&1 | tee bootstrap.log
+      - name: Run pipeline
+        continue-on-error: true
+        run: catalyst-agent run $SCOPE $LLM 2>&1 | tee run.log
+      - name: Publish to ci-smoke-output
+        if: always()
+        run: |
+          mkdir -p /tmp/pub && cp -r outputs tests/fixtures/real sponsors.yaml *.log /tmp/pub/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin ci-smoke-output || true
+          git switch --orphan smoke-tmp
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/pub/. .
+          echo "${GITHUB_SHA} $(date -u +%FT%TZ)" > SOURCE_COMMIT
+          git add -A && git commit -qm "smoke output for ${GITHUB_SHA}"
+          git push -f origin HEAD:ci-smoke-output

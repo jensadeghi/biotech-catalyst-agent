@@ -1,0 +1,11 @@
+{"meta": {"results": {"total": 1}}, "results": [{
+ "application_number": "NDA215000", "sponsor_name": "ACME BIO INC",
+ "products": [{"brand_name": "ACMEZA"}, {"brand_name": "ACMEZA"}],
+ "submissions": [
+  {"submission_type": "ORIG", "submission_number": "1", "submission_status": "AP", "submission_status_date": "20250610",
+   "submission_class_code": "TYPE 1", "submission_class_code_description": "Type 1 - New Molecular Entity"},
+  {"submission_type": "SUPPL", "submission_number": "4", "submission_status": "AP", "submission_status_date": "20261015",
+   "submission_class_code": "LABELING", "submission_class_code_description": "Labeling"},
+  {"submission_type": "SUPPL", "submission_number": "5", "submission_status": "TA", "submission_status_date": "20261101"},
+  {"submission_type": "SUPPL", "submission_number": "2", "submission_status": "AP", "submission_status_date": "20230101"}
+ ]}]}
