@@ -98,3 +98,14 @@ def test_openfda_pma():
 def test_pubmed_esearch():
     assert pubmed.parse_esearch(fixture("pubmed_esearch.json")) == ["40123456", "39876543"]
     assert pubmed.parse_esearch({}) == []
+
+
+def test_sec_user_agent_fallback(monkeypatch):
+    from catalyst_agent.net import sec_user_agent
+    monkeypatch.delenv("SEC_USER_AGENT", raising=False)
+    monkeypatch.delenv("GITHUB_REPOSITORY_OWNER", raising=False)
+    assert sec_user_agent() == ""
+    monkeypatch.setenv("GITHUB_REPOSITORY_OWNER", "octo")
+    assert sec_user_agent() == "biotech-catalyst-agent octo@users.noreply.github.com"
+    monkeypatch.setenv("SEC_USER_AGENT", "Jane Doe alias@example.com")
+    assert sec_user_agent() == "Jane Doe alias@example.com"

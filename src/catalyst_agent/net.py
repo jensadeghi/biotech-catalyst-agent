@@ -17,6 +17,16 @@ log = logging.getLogger(__name__)
 DEFAULT_UA = "biotech-catalyst-agent/0.1 (+https://github.com/jensadeghi/biotech-catalyst-agent)"
 
 
+def sec_user_agent() -> str:
+    """SEC_USER_AGENT if set. In GitHub Actions without it, the repo owner's GitHub no-reply address, which follows
+    SEC's 'name email' format without exposing a personal email."""
+    ua = os.environ.get("SEC_USER_AGENT", "").strip()
+    owner = os.environ.get("GITHUB_REPOSITORY_OWNER", "").strip()
+    if not ua and owner:
+        ua = f"biotech-catalyst-agent {owner}@users.noreply.github.com"
+    return ua
+
+
 class TokenBucket:
     """Allows at most `rate` requests per second, shared by every caller of the same host."""
 
@@ -50,7 +60,7 @@ class Http:
 
     def _headers_for(self, host: str) -> dict[str, str]:
         if host.endswith("sec.gov"):
-            ua = os.environ.get("SEC_USER_AGENT", "").strip()
+            ua = sec_user_agent()
             if not ua:
                 raise RuntimeError("SEC_USER_AGENT is not set. SEC asks for 'Name contact@example.com'.")
             return {"User-Agent": ua, "Accept-Encoding": "gzip, deflate"}

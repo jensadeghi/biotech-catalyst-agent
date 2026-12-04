@@ -81,7 +81,7 @@ cp .env.example .env    # then fill it in
 
 | Variable | Needed for |
 | --- | --- |
-| `SEC_USER_AGENT` | Required. SEC asks automated clients to identify themselves, e.g. `Jane Doe jane@example.com` |
+| `SEC_USER_AGENT` | SEC refuses automated requests without a name and contact address, e.g. `Jane Doe alias@example.com`. Any working alias is fine. In GitHub Actions it is optional: without it the run uses the repo owner's GitHub no-reply address |
 | `ANTHROPIC_API_KEY` | Date extraction and trial summaries. Without it, run with `--no-llm` |
 | `OPENFDA_API_KEY` | Optional; raises openFDA's daily limit |
 | `NCBI_API_KEY` | Optional; raises PubMed's limit from 3 to 10 requests/second |
@@ -107,7 +107,7 @@ To use the MCP server from Claude Desktop or Claude Code, add:
 
 ## Scheduled runs
 
-`.github/workflows/catalysts.yml` runs on the 1st of each month at 11:00 UTC and on demand, then commits the new snapshot and outputs. Add `SEC_USER_AGENT` and `ANTHROPIC_API_KEY` (and optionally `OPENFDA_API_KEY`, `NCBI_API_KEY`) under Settings → Secrets and variables → Actions.
+`.github/workflows/catalysts.yml` runs on the 1st of each month at 11:00 UTC and on demand, then commits the new snapshot and outputs. Add `ANTHROPIC_API_KEY` (and optionally `SEC_USER_AGENT`, `OPENFDA_API_KEY`, `NCBI_API_KEY`) under Settings → Secrets and variables → Actions.
 
 `.github/workflows/ci.yml` runs the tests on every push, then a real-data smoke run on eight tickers. Put `[full-run]` in a commit message, or start it by hand with "full", to smoke-test the whole watchlist.
 

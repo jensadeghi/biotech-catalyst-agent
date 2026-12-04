@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'biotech-catalyst-agent github.com/jensadeghi/biotech-catalyst-agent' }}
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}   # optional; falls back to the owner's GitHub no-reply address
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
       NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}

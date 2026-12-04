@@ -40,7 +40,7 @@ jobs:
           restore-keys: sec-docs-
       - name: Check secrets
         run: |
-          test -n "$SEC_USER_AGENT" || { echo "::error::Add the SEC_USER_AGENT secret ('Name email')"; exit 1; }
+          if [ -z "$SEC_USER_AGENT" ]; then echo "::notice::SEC_USER_AGENT not set; using the repo owner's GitHub no-reply address"; fi
           if [ -z "$ANTHROPIC_API_KEY" ]; then echo "::warning::ANTHROPIC_API_KEY not set; running without LLM steps"; fi
       - name: Run
         run: |
