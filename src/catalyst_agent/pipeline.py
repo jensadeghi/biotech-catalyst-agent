@@ -124,7 +124,17 @@ def run(opts: RunOptions | None = None) -> tuple[Snapshot, list, dict]:
 
     # 1. Resolve tickers
     if any(c.status.value in ("sec", "unverified", "pending_deal") for c in companies):
-        notes += resolve(companies, edgar.load_ticker_map(http))
+        try:
+            notes += resolve(companies, edgar.load_ticker_map(http))
+        except Exception as e:   # without SEC, companies named only by ticker cannot be searched elsewhere either
+            notes.append(f"SEC ticker map unavailable ({type(e).__name__}: {e}); SEC filers without a watchlist name are skipped")
+            log.exception("SEC ticker map failed")
+            if prev:   # reuse last run's resolution
+                known = {c.ticker: c for c in prev.companies}
+                for c in companies:
+                    k = known.get(c.ticker)
+                    if k and k.cik:
+                        c.cik, c.name, c.sec_title = k.cik, c.name or k.name, k.sec_title
 
     # 2. Fetch the three sources in parallel (each has its own rate limit)
     processed = set(prev.processed_filings) if prev else set()

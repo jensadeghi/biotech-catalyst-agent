@@ -73,3 +73,7 @@ jobs:
           echo "${GITHUB_SHA} $(date -u +%FT%TZ)" > SOURCE_COMMIT
           git add -A && git commit -qm "smoke output for ${GITHUB_SHA}"
           git push -f origin HEAD:ci-smoke-output
+      - name: Fail if the real-data run crashed
+        run: |
+          test -f /tmp/pub/run.log || { echo "::error::no run.log"; exit 1; }
+          if grep -q "^Traceback" /tmp/pub/run.log; then echo "::error::pipeline run crashed, see ci-smoke-output/run.log"; exit 1; fi
