@@ -92,7 +92,10 @@ def in_scope(trial: Trial, tier: Tier, cfg: dict, today: date) -> bool:
     if trial.status == "COMPLETED":
         done = parse_registry_date(trial.primary_completion_date) or parse_registry_date(trial.completion_date)
         return done is not None and done >= add_months(today, -tcfg["recent_completed_months"])
-    return trial.status in ("SUSPENDED", "TERMINATED", "WITHDRAWN")   # kept so the diff can report them
+    if trial.status in ("SUSPENDED", "TERMINATED", "WITHDRAWN"):   # recent ones only, so the diff can report them
+        updated = parse_registry_date(trial.last_update)
+        return updated is not None and updated >= add_months(today, -tcfg["recent_completed_months"])
+    return False
 
 
 def fetch_company_trials(http: Http, company: Company, accepted_sponsors: list[str], cfg: dict,

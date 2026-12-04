@@ -37,6 +37,8 @@ def parse_drugsfda(data: dict, ticker: str, since: date) -> list[FdaAction]:
                 continue
             kind = sub.get("submission_type", "")
             klass = sub.get("submission_class_code_description") or sub.get("submission_class_code") or ""
+            if kind != "ORIG" and "EFFICACY" not in (sub.get("submission_class_code") or "").upper():
+                continue   # labeling, manufacturing and other routine supplements are not catalysts
             action = "Original approval" if kind == "ORIG" else f"Supplement {sub.get('submission_number', '')} approved"
             if klass:
                 action += f" ({klass})"
@@ -45,6 +47,14 @@ def parse_drugsfda(data: dict, ticker: str, since: date) -> list[FdaAction]:
                 url=f"https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo={appno[3:] if appno[:3] in ('NDA', 'BLA', 'AND') else appno}",
             ))
     return out
+
+
+def _material_pma_supplement(r: dict) -> bool:
+    """Panel-track supplements (new indications, major design changes) and indication changes. 30-day notices,
+    real-time and manufacturing supplements are routine and are left out."""
+    kind = (r.get("supplement_type") or "").lower()
+    reason = (r.get("supplement_reason") or "").lower()
+    return "panel track" in kind or "indication" in reason
 
 
 def parse_pma(data: dict, ticker: str, since: date) -> list[FdaAction]:
@@ -56,6 +66,8 @@ def parse_pma(data: dict, ticker: str, since: date) -> list[FdaAction]:
         if d < since:
             continue
         pma, sup = r.get("pma_number", ""), r.get("supplement_number", "")
+        if sup and not _material_pma_supplement(r):
+            continue
         app = f"{pma}/{sup}" if sup else pma
         what = r.get("supplement_type") or "Original PMA"
         reason = r.get("supplement_reason")
@@ -76,7 +88,7 @@ def fetch_actions(http: Http, ticker: str, names: list[str], since: date) -> lis
         if r is not None:
             out += parse_drugsfda(r.json(), ticker, since)
         r = http.get(PMA, params=_params(f"applicant:{_q(name)} AND decision_date:[{since.isoformat()} TO {date.today().isoformat()}]",
-                                         sort="decision_date:desc"), allow_404=True)
+                                         sort="decision_date:desc", limit=1000), allow_404=True)
         if r is not None:
             out += parse_pma(r.json(), ticker, since)
     uniq = {a.key: a for a in out}

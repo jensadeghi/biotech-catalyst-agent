@@ -76,9 +76,9 @@ def parse_filing_index(index_html: str) -> list[dict]:
         if not href:
             continue
         rows.append({
-            "description": _strip_tags(cells[1]).strip(),
+            "description": html.unescape(_strip_tags(cells[1])).strip(),
             "href": href.group(1),
-            "type": _strip_tags(cells[3]).strip().upper(),
+            "type": html.unescape(_strip_tags(cells[3])).replace("\xa0", " ").strip().upper(),
         })
     return rows
 

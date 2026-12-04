@@ -48,7 +48,7 @@ openfda:
   lookback_months: 24
 
 pubmed:
-  requests_per_second: 3
+  requests_per_second: 2          # NCBI allows 3/s without a key; 2 leaves headroom (429s seen at 3)
   # Only trials whose primary completion has passed are checked for publications.
 
 paths:

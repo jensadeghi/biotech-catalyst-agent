@@ -53,15 +53,24 @@ def _norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
 
 
+_INSTITUTION = re.compile(r"\b(universit|hospital|medical cent|health system|institut|college|foundation|clinic|"
+                          r"school|ministry|department|council|society|association|centre|center for|research network)", re.I)
+
+
 def auto_accept(term: str, candidate: str) -> bool:
-    """Heuristic first pass of sponsor matching; a person reviews sponsors.yaml afterwards."""
+    """Heuristic first pass of sponsor matching; a person reviews sponsors.yaml afterwards.
+
+    Accepts a candidate that starts with the company name (or vice versa), or that shares a distinctive first word,
+    never an academic or hospital sponsor: 'Boston Scientific' must not pull in 'Boston Medical Center'."""
     a, b = _norm(term), _norm(candidate)
-    if not a or not b:
+    if not a or not b or _INSTITUTION.search(candidate):
         return False
     if b.startswith(a) or a.startswith(b):
         return True
-    fa, fb = a.split()[0], b.split()[0]
-    return fa == fb and len(fa) >= 5 and fa not in GENERIC_FIRST_WORDS
+    wa, wb = a.split(), b.split()
+    if len(wa) > 1 and len(wb) > 1 and wa[:2] == wb[:2]:
+        return True
+    return len(wa) == 1 and wa[0] == wb[0] and len(wa[0]) >= 5 and wa[0] not in GENERIC_FIRST_WORDS
 
 
 def bootstrap_sponsors(http: Http, companies: list[Company], overrides_path: Path | None = None,

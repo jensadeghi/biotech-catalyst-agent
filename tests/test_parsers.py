@@ -38,7 +38,8 @@ def test_in_scope_by_tier(cfg):
     assert ctgov.in_scope(make_trial(phases=["PHASE1"]), Tier.SMID, cfg, today)
     assert ctgov.in_scope(make_trial(status="COMPLETED", primary_completion_date="2026-05"), Tier.SMID, cfg, today)
     assert not ctgov.in_scope(make_trial(status="COMPLETED", primary_completion_date="2024-05"), Tier.SMID, cfg, today)
-    assert ctgov.in_scope(make_trial(status="TERMINATED"), Tier.SMID, cfg, today)
+    assert ctgov.in_scope(make_trial(status="TERMINATED", last_update="2026-09-01"), Tier.SMID, cfg, today)
+    assert not ctgov.in_scope(make_trial(status="TERMINATED", last_update="2012-03-01"), Tier.SMID, cfg, today)
     assert not ctgov.in_scope(make_trial(study_type="OBSERVATIONAL"), Tier.SMID, cfg, today)
 
 
@@ -82,14 +83,14 @@ def test_openfda_drugsfda():
     acts = openfda.parse_drugsfda(fixture("openfda_drugsfda.json"), "ACME", date(2024, 12, 1))
     assert [(a.action, a.date) for a in acts] == [
         ("Original approval (Type 1 - New Molecular Entity)", date(2025, 6, 10)),
-        ("Supplement 4 approved (Labeling)", date(2026, 10, 15)),
-    ]
+        ("Supplement 6 approved (Efficacy)", date(2026, 11, 20)),
+    ]   # the labeling supplement is routine and left out
     assert acts[0].product == "ACMEZA" and acts[0].url.endswith("ApplNo=215000")
 
 
 def test_openfda_pma():
     acts = openfda.parse_pma(fixture("openfda_pma.json"), "ACME", date(2024, 12, 1))
-    assert len(acts) == 1
+    assert len(acts) == 1   # the 30-day notice and the 2021 original are left out
     a = acts[0]
     assert a.application == "P200010/S012" and a.product == "ACME VALVE SYSTEM"
     assert a.action == "Panel Track: APPR (Labeling change - indications)"
