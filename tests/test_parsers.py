@@ -110,3 +110,11 @@ def test_sec_user_agent_fallback(monkeypatch):
     assert sec_user_agent() == "biotech-catalyst-agent octo@users.noreply.github.com"
     monkeypatch.setenv("SEC_USER_AGENT", "Jane Doe alias@example.com")
     assert sec_user_agent() == "Jane Doe alias@example.com"
+
+
+def test_openfda_same_company():
+    assert openfda.same_company("Alnylam Pharmaceuticals", "ALNYLAM PHARMS INC")
+    assert openfda.same_company("Boston Scientific", "BOSTON SCIENTIFIC CORP")
+    assert not openfda.same_company("Boston Scientific", "BOSTON MEDICAL PRODUCTS INC")
+    assert openfda.same_company("Argenx", "ARGENX BV")
+    assert not openfda.same_company("Glaukos", "GLAXOSMITHKLINE")

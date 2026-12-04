@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from datetime import date, datetime
 
 from ..models import FdaAction
@@ -50,11 +51,10 @@ def parse_drugsfda(data: dict, ticker: str, since: date) -> list[FdaAction]:
 
 
 def _material_pma_supplement(r: dict) -> bool:
-    """Panel-track supplements (new indications, major design changes) and indication changes. 30-day notices,
-    real-time and manufacturing supplements are routine and are left out."""
-    kind = (r.get("supplement_type") or "").lower()
-    reason = (r.get("supplement_reason") or "").lower()
-    return "panel track" in kind or "indication" in reason
+    """Panel-track supplements: new indications or major design changes, reviewed like an original PMA. 30-day notices,
+    real-time, 180-day and special supplements are routine (their 'Labeling Change - Indications/instructions/...'
+    reason is a catch-all that also covers shelf life and trade names), so they are left out."""
+    return "panel track" in (r.get("supplement_type") or "").lower()
 
 
 def parse_pma(data: dict, ticker: str, since: date) -> list[FdaAction]:
@@ -80,16 +80,37 @@ def parse_pma(data: dict, ticker: str, since: date) -> list[FdaAction]:
     return out
 
 
+def _words(name: str) -> list[str]:
+    return re.sub(r"[^A-Z0-9 ]+", " ", name.upper()).split()
+
+
+def same_company(name: str, fda_name: str) -> bool:
+    """openFDA abbreviates sponsors ('ALNYLAM PHARMS INC'), so match the first word exactly and the second by its
+    first five letters: Alnylam Pharmaceuticals ~ ALNYLAM PHARMS INC, but Boston Scientific !~ BOSTON MEDICAL."""
+    a, b = _words(name), _words(fda_name)
+    if not a or not b or a[0] != b[0]:
+        return False
+    return len(a) == 1 or (len(b) > 1 and a[1][:5] == b[1][:5])
+
+
 def fetch_actions(http: Http, ticker: str, names: list[str], since: date) -> list[FdaAction]:
-    """Approvals since `since` where the sponsor (drugs) or applicant (devices) matches one of `names`."""
+    """Approvals since `since` where the sponsor (drugs) or applicant (devices) is one of `names`."""
     out: list[FdaAction] = []
+    window = f"[{since.isoformat()} TO {date.today().isoformat()}]"
     for name in names:
-        r = http.get(DRUGSFDA, params=_params(f"sponsor_name:{_q(name)}"), allow_404=True)
+        words = _words(name)
+        if not words:
+            continue
+        r = http.get(DRUGSFDA, params=_params(f"sponsor_name:{words[0]}", limit=1000), allow_404=True)
         if r is not None:
-            out += parse_drugsfda(r.json(), ticker, since)
-        r = http.get(PMA, params=_params(f"applicant:{_q(name)} AND decision_date:[{since.isoformat()} TO {date.today().isoformat()}]",
-                                         sort="decision_date:desc", limit=1000), allow_404=True)
+            data = r.json()
+            data["results"] = [a for a in data.get("results", []) if same_company(name, a.get("sponsor_name", ""))]
+            out += parse_drugsfda(data, ticker, since)
+        r = http.get(PMA, params=_params(f"applicant:{words[0]} AND decision_date:{window}", sort="decision_date:desc",
+                                         limit=1000), allow_404=True)
         if r is not None:
-            out += parse_pma(r.json(), ticker, since)
+            data = r.json()
+            data["results"] = [x for x in data.get("results", []) if same_company(name, x.get("applicant", ""))]
+            out += parse_pma(data, ticker, since)
     uniq = {a.key: a for a in out}
     return sorted(uniq.values(), key=lambda a: a.date, reverse=True)
