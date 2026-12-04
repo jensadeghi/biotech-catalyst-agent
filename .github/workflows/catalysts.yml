@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write   # keyless Anthropic auth (workload identity federation)
 
 concurrency:
   group: catalysts
@@ -24,7 +25,11 @@ jobs:
     timeout-minutes: 360
     env:
       SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      API_KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}   # fallback when workload identity is not set up
+      WIF_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+      WIF_ORG_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+      WIF_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      WIF_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
       OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
       NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
     steps:
@@ -41,11 +46,10 @@ jobs:
       - name: Check secrets
         run: |
           if [ -z "$SEC_USER_AGENT" ]; then echo "::notice::SEC_USER_AGENT not set; using the repo owner's GitHub no-reply address"; fi
-          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "::warning::ANTHROPIC_API_KEY not set; running without LLM steps"; fi
       - name: Run
         run: |
           FLAGS=""
-          if [ "${{ inputs.no_llm }}" = "true" ] || [ -z "$ANTHROPIC_API_KEY" ]; then FLAGS="--no-llm"; fi
+          if [ "${{ inputs.no_llm }}" = "true" ]; then FLAGS="--no-llm"; else . scripts/ci_llm_auth.sh; [ "$LLM_AUTH" = none ] && FLAGS="--no-llm"; fi
           catalyst-agent run $FLAGS
       - name: Show run report on the Actions page
         if: always()

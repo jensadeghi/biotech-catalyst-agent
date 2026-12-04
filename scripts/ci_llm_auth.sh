@@ -1,0 +1,59 @@
+# Sourced by the GitHub workflows before a run. Picks how the LLM steps authenticate and sets LLM_AUTH:
+#   wif   keyless: a GitHub OIDC token exchanged through an Anthropic workload identity federation rule
+#   key   the ANTHROPIC_API_KEY secret (fallback)
+#   none  neither works; the run should use --no-llm
+#
+# Inputs (job env): WIF_RULE_ID, WIF_ORG_ID, WIF_SERVICE_ACCOUNT_ID, WIF_WORKSPACE_ID (repository variables),
+# API_KEY_SECRET (the ANTHROPIC_API_KEY secret). The job needs `permissions: id-token: write` for wif.
+
+# An API key, even an empty one, overrides federation in the SDK, so start with neither set.
+unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN
+LLM_AUTH=none
+
+_llm_check() {
+  # A free call that proves the credentials work before hours of pipeline time are spent.
+  python -c "import anthropic; anthropic.Anthropic().models.list(limit=1)" >/dev/null 2>"$RUNNER_TEMP/llm_auth.err"
+}
+
+_oidc_fetch() {
+  curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+    "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" \
+    | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE.tmp" \
+    && mv "$ANTHROPIC_IDENTITY_TOKEN_FILE.tmp" "$ANTHROPIC_IDENTITY_TOKEN_FILE"
+}
+
+if [ -n "$WIF_RULE_ID" ] && [ -n "$WIF_ORG_ID" ]; then
+  if [ -z "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then
+    echo "::warning::Workload identity is configured but this job cannot request an OIDC token (id-token: write missing)"
+  else
+    export ANTHROPIC_FEDERATION_RULE_ID="$WIF_RULE_ID" ANTHROPIC_ORGANIZATION_ID="$WIF_ORG_ID"
+    [ -n "$WIF_SERVICE_ACCOUNT_ID" ] && export ANTHROPIC_SERVICE_ACCOUNT_ID="$WIF_SERVICE_ACCOUNT_ID"
+    [ -n "$WIF_WORKSPACE_ID" ] && export ANTHROPIC_WORKSPACE_ID="$WIF_WORKSPACE_ID"
+    export ANTHROPIC_IDENTITY_TOKEN_FILE="$RUNNER_TEMP/anthropic-oidc.jwt"
+    if _oidc_fetch && _llm_check; then
+      LLM_AUTH=wif
+      # GitHub's OIDC token lasts about 5 minutes and the SDK rereads the file on every exchange,
+      # so keep it fresh for the length of the run.
+      ( while sleep 240; do _oidc_fetch || true; done ) >/dev/null 2>&1 &
+      echo "LLM auth: workload identity federation"
+    else
+      echo "::warning::Workload identity exchange failed: $(tail -c 400 "$RUNNER_TEMP/llm_auth.err" 2>/dev/null)"
+      unset ANTHROPIC_FEDERATION_RULE_ID ANTHROPIC_ORGANIZATION_ID ANTHROPIC_SERVICE_ACCOUNT_ID \
+            ANTHROPIC_WORKSPACE_ID ANTHROPIC_IDENTITY_TOKEN_FILE
+    fi
+  fi
+fi
+
+if [ "$LLM_AUTH" = none ] && [ -n "$API_KEY_SECRET" ]; then
+  export ANTHROPIC_API_KEY="$API_KEY_SECRET"
+  if _llm_check; then
+    LLM_AUTH=key
+    echo "LLM auth: ANTHROPIC_API_KEY secret"
+  else
+    echo "::warning::ANTHROPIC_API_KEY was rejected: $(tail -c 400 "$RUNNER_TEMP/llm_auth.err" 2>/dev/null)"
+    unset ANTHROPIC_API_KEY
+  fi
+fi
+
+[ "$LLM_AUTH" = none ] && echo "::warning::No working Anthropic credentials; running without the LLM steps"
+unset API_KEY_SECRET

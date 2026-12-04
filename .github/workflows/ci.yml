@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write   # keyless Anthropic auth (workload identity federation)
 
 jobs:
   test:
@@ -33,7 +34,11 @@ jobs:
     timeout-minutes: 360   # a full run waits on the LLM batch
     env:
       SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}   # optional; falls back to the owner's GitHub no-reply address
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      API_KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}   # fallback when workload identity is not set up
+      WIF_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+      WIF_ORG_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+      WIF_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      WIF_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
       OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
       NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
       TICKERS: PLSE,MNKD,ADMA,AXSM,GKOS,BSX,ARGX,ALNY
@@ -48,7 +53,7 @@ jobs:
           # "full" input). Everyday pushes test the free sources on the smoke tickers.
           if [ "${{ inputs.full }}" = "true" ] || git log -1 --pretty=%B | grep -q "\[full-run\]"; then
             echo "SCOPE=" >> "$GITHUB_ENV"
-            if [ -z "$ANTHROPIC_API_KEY" ]; then echo "LLM=--no-llm" >> "$GITHUB_ENV"; fi
+            echo "FULL=1" >> "$GITHUB_ENV"
           else
             echo "SCOPE=--tickers $TICKERS" >> "$GITHUB_ENV"
             echo "LLM=--no-llm" >> "$GITHUB_ENV"
@@ -63,6 +68,7 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
+          if [ "$FULL" = 1 ]; then . scripts/ci_llm_auth.sh; [ "$LLM_AUTH" = none ] && LLM=--no-llm; fi
           catalyst-agent run $SCOPE $LLM 2>&1 | tee run.log || echo "exit $?" > run.failed
       - name: Show run report on the Actions page
         if: always()
