@@ -45,8 +45,7 @@ def main(ticker: str) -> None:
         (OUT / "sec_filing_meta.json").write_text(json.dumps({**rows[0], "filing_date": rows[0]["filing_date"].isoformat()}))
 
     # openFDA: a drug sponsor (Alnylam) and a device applicant (Boston Scientific), searched the way the pipeline does
-    for name, url, search in [("openfda_drugsfda.json", openfda.DRUGSFDA, "sponsor_name:ALNYLAM"),
-                              ("openfda_drugsfda_brand.json", openfda.DRUGSFDA, "products.brand_name:AMVUTTRA"),
+    for name, url, search in [("openfda_drugsfda.json", openfda.DRUGSFDA, "sponsor_name:ALNYLAM*"),
                               ("openfda_pma.json", openfda.PMA, "applicant:BOSTON AND decision_date:[2025-01-01 TO 2026-12-31]")]:
         r = http.get(url, params={"search": search, "limit": 100}, allow_404=True)
         (OUT / name).write_text(json.dumps(r.json() if r is not None else {"status": 404, "search": search}, indent=1))

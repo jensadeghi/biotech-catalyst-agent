@@ -101,7 +101,8 @@ def fetch_actions(http: Http, ticker: str, names: list[str], since: date) -> lis
         words = _words(name)
         if not words:
             continue
-        r = http.get(DRUGSFDA, params=_params(f"sponsor_name:{words[0]}", limit=1000), allow_404=True)
+        # sponsor_name is an exact-match field ('sponsor_name:ALNYLAM' finds nothing), so use a trailing wildcard
+        r = http.get(DRUGSFDA, params=_params(f"sponsor_name:{words[0]}*", limit=1000), allow_404=True)
         if r is not None:
             data = r.json()
             data["results"] = [a for a in data.get("results", []) if same_company(name, a.get("sponsor_name", ""))]
