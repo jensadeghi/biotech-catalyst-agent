@@ -49,7 +49,15 @@ if [ -n "$WIF_RULE_ID" ] && [ -n "$WIF_ORG_ID" ]; then
       ( while sleep 240; do _oidc_fetch || true; done ) >/dev/null 2>&1 &
       echo "LLM auth: workload identity federation"
     else
-      echo "::warning::Workload identity exchange failed: $(tail -c 400 "$RUNNER_TEMP/llm_auth.err" 2>/dev/null)"
+      echo "::warning::Workload identity exchange failed: $(grep -E 'Error|error' "$RUNNER_TEMP/llm_auth.err" 2>/dev/null | tail -1 | cut -c1-1200)"
+      # The token's public claims are what the federation rule is matched against.
+      python - "$ANTHROPIC_IDENTITY_TOKEN_FILE" <<'PY' || true
+import base64, json, sys
+part = open(sys.argv[1]).read().strip().split(".")[1]
+claims = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)))
+for k in ("iss", "aud", "sub", "ref", "repository", "event_name"):
+    print(f"GitHub token {k}: {claims.get(k)}")
+PY
       unset ANTHROPIC_FEDERATION_RULE_ID ANTHROPIC_ORGANIZATION_ID ANTHROPIC_SERVICE_ACCOUNT_ID \
             ANTHROPIC_WORKSPACE_ID ANTHROPIC_IDENTITY_TOKEN_FILE
     fi
