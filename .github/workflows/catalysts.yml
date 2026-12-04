@@ -1,9 +1,9 @@
 name: catalysts
 
-# Monthly run on the 1st at 11:00 UTC (6 AM Eastern), plus a manual button.
+# Manual runs only for now. To run monthly (1st at 11:00 UTC, 6 AM Eastern), add under `on:`
+#   schedule:
+#     - cron: "0 11 1 * *"
 on:
-  schedule:
-    - cron: "0 11 1 * *"
   workflow_dispatch:
     inputs:
       no_llm:

@@ -30,7 +30,7 @@ jobs:
     needs: test
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 360   # a full run waits on the LLM batch
     env:
       SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}   # optional; falls back to the owner's GitHub no-reply address
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -44,12 +44,15 @@ jobs:
       - run: pip install -r requirements.txt && pip install -e .
       - name: Pick scope
         run: |
+          # The LLM steps cost money, so they only run on a full run ([full-run] in the commit message or the
+          # "full" input). Everyday pushes test the free sources on the smoke tickers.
           if [ "${{ inputs.full }}" = "true" ] || git log -1 --pretty=%B | grep -q "\[full-run\]"; then
             echo "SCOPE=" >> "$GITHUB_ENV"
+            if [ -z "$ANTHROPIC_API_KEY" ]; then echo "LLM=--no-llm" >> "$GITHUB_ENV"; fi
           else
             echo "SCOPE=--tickers $TICKERS" >> "$GITHUB_ENV"
+            echo "LLM=--no-llm" >> "$GITHUB_ENV"
           fi
-          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "LLM=--no-llm" >> "$GITHUB_ENV"; fi
       - name: Capture real fixtures
         continue-on-error: true
         run: python scripts/capture_fixtures.py PLSE 2>&1 | tee capture.log
