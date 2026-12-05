@@ -1,0 +1,16 @@
+{
+ "header": {
+  "type": "esearch",
+  "version": "0.3"
+ },
+ "esearchresult": {
+  "count": "1",
+  "retmax": "1",
+  "retstart": "0",
+  "idlist": [
+   "42175980"
+  ],
+  "translationset": [],
+  "querytranslation": "\"NCT06696170\"[Secondary Source ID]"
+ }
+}
