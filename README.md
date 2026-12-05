@@ -21,9 +21,23 @@ This project does that work on a schedule and writes down only what it can sourc
 
 ## Sample output
 
-Excerpts from a real run on 4 December 2026 over eight of the tickers (PLSE, MNKD, ADMA, AXSM, GKOS, BSX, ARGX, ALNY), run without the LLM steps. Nothing below is hand-edited. Company-guided dates with quotes are added once the LLM steps run.
+From the first full run, on 5 December 2026: all 210 companies, with the LLM steps. Nothing below is hand-edited.
 
-> As of 2026-12-04 · 8 companies · 79 tracked trials · On track: 25 · At risk: 11 · Overdue: 6 · Unknown: 37
+> As of 2026-12-05 · 210 companies · 2,144 tracked trials · On track: 997 · At risk: 449 · Overdue: 73 · Unknown: 625
+>
+> 1,158 press releases read, 1,001 sent to the model, 794 dated catalysts kept with a verbatim quote (673 fall in the next 24 months). Model spend $15.15 against a $40 cap.
+
+**Company-guided catalysts** (from `calendar.md`; each date carries the sentence it came from)
+
+| Due by | Ticker | Catalyst | Quote | Source |
+| --- | --- | --- | --- | --- |
+| 2027-02 | ARGX | Efgartigimod autoinjector PDUFA date | "PDUFA date of February 18, 2027" | [filing, 2026-10-22](https://www.sec.gov/Archives/edgar/data/1697862/000169786226000034/argxq326.htm) |
+| 2027-03 | OCGN | OCU400 Phase 3 liMeliGhT topline data | "Ocugen is conducting the Phase 3 liMeliGhT clinical trial of OCU400, with topline data expected in the first quarter of 2027" | [filing, 2026-11-10](https://www.sec.gov/Archives/edgar/data/1372299/000110465926124836/tm2629434d1_ex99-1.htm) |
+| 2027-05 | AXSM | AXS-12 PDUFA target action date (cataplexy in narcolepsy) | "The PDUFA target action date is May 1, 2027." | [filing, 2026-11-02](https://www.sec.gov/Archives/edgar/data/1579428/000119312526442628/axsm-ex99_1.htm) |
+| 2027-06 | ARGX | Topline results from Phase 3 ADVANCE-NEXT study in primary ITP | "Topline results from Phase 3 ADVANCE-NEXT study in primary ITP expected in first half of 2027" | [filing, 2026-10-22](https://www.sec.gov/Archives/edgar/data/1697862/000169786226000034/a02earningspressreleaseq3.htm) |
+| 2027-12 | TFX | BIOMAG-II one-year data vs. XIENCE DES | "BIOMAGTM-II: enrollment completed ahead of schedule; one-year data vs. XIENCETM Drug-Eluting Stent (DES) expected in late 2027" | [filing, 2026-11-05](https://www.sec.gov/Archives/edgar/data/96943/000009694326000107/ex992to11-5x2026req32026.htm) |
+
+The tables below are from an earlier run on 4 December 2026 over eight of the tickers.
 
 **Trials needing attention** (from `calendar.md`)
 

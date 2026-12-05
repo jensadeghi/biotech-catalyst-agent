@@ -26,7 +26,7 @@ def calendar_entries(snap: Snapshot) -> dict:
     """Upcoming catalysts within the horizon: company-guided (quoted) and registry-implied (primary completion + lag)."""
     today, end = snap.as_of, add_months(snap.as_of, HORIZON_MONTHS)
     guided = sorted((c for c in snap.catalysts if c.window_end >= today and c.window_start <= end),
-                    key=lambda c: (c.window_start, c.window_end, c.ticker))
+                    key=lambda c: (c.window_end, c.window_start, c.ticker))
     registry = []
     for nct, s in snap.trials.items():
         if s.registry_readout and today <= s.registry_readout <= end:
@@ -64,14 +64,15 @@ def write_calendar_md(snap: Snapshot, path: Path) -> None:
         "Company-guided dates carry the exact sentence from the press release. Registry dates are primary completion "
         "from ClinicalTrials.gov plus the configured lag, so they are an estimate, not guidance.", "",
         f"## Company-guided catalysts, next {HORIZON_MONTHS} months", "",
+        "Grouped by the latest date the guidance allows, so \"2H 2026\" and \"by year-end\" both sit under December 2026.", "",
     ]
     if not e["guided"]:
         lines += ["_None found in press releases read so far._", ""]
     by_month = defaultdict(list)
     for c in e["guided"]:
-        by_month[c.window_start.strftime("%Y-%m")].append(c)
+        by_month[c.window_end.strftime("%Y-%m")].append(c)
     for month in sorted(by_month):
-        lines += [f"### {date.fromisoformat(month + '-01').strftime('%B %Y')}", "",
+        lines += [f"### Due by {date.fromisoformat(month + '-01').strftime('%B %Y')}", "",
                   "| When | Ticker | Catalyst | Quote | Source |", "| --- | --- | --- | --- | --- |"]
         for c in by_month[month]:
             q = c.quote.text if c.quote else ""

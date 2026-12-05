@@ -25,7 +25,7 @@ def test_calendar_files(tmp_path):
     render.write_calendar_md(snap, tmp_path / "calendar.md")
     render.write_calendar_json(snap, tmp_path / "calendar.json")
     md = (tmp_path / "calendar.md").read_text()
-    assert "### March 2027" in md and "PDUFA \\| ACMEZA" in md and "| 2027-09 | ACME |" in md
+    assert "### Due by March 2027" in md and "PDUFA \\| ACMEZA" in md and "| 2027-09 | ACME |" in md
     data = json.loads((tmp_path / "calendar.json").read_text())
     assert data["company_guided"][0]["quote"]["text"].startswith("The PDUFA date")
     assert data["registry_implied"][0]["expected_topline"] == "2027-09-30"
