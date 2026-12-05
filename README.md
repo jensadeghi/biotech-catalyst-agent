@@ -71,6 +71,7 @@ The tables below are from an earlier run on 4 December 2026 over eight of the ti
 | File | What it is |
 | --- | --- |
 | `outputs/calendar.md` | Company-guided catalysts by month (with the quote and link), trials needing attention, and registry-implied readouts for the next 24 months |
+| `outputs/catalysts_by_type.md` | The same catalysts grouped by type: FDA decisions, other regulatory decisions, submissions, Phase 3 / Phase 2 / Phase 1 readouts, enrollment, trial starts, launches. Rebuild from an existing run at no cost with `catalyst-agent format --calendar outputs/calendar.json` |
 | `outputs/calendar.json` | The same data, machine-readable |
 | `outputs/changes.md` | Everything that changed since the previous run, grouped by severity |
 | `outputs/run_report.md` | Counts, HTTP requests per host, LLM tokens and spend, and items that need a human look |

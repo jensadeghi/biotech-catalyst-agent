@@ -49,6 +49,14 @@ def _mcp(args) -> int:
     return 0
 
 
+def _format(args) -> int:
+    from pathlib import Path
+    from .grouping import write_from_json
+    counts = write_from_json(Path(args.calendar), Path(args.out))
+    print(f"wrote {args.out}: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     load_dotenv()
     p = argparse.ArgumentParser(prog="catalyst-agent", description="Healthcare catalyst tracker")
@@ -64,6 +72,10 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("bootstrap", help="Resolve tickers and propose ClinicalTrials.gov sponsor names (sponsors.yaml)")
     b.add_argument("--tickers")
     b.set_defaults(fn=_bootstrap)
+    f = sub.add_parser("format", help="Regroup an existing calendar.json by catalyst type (no fetching, no model calls)")
+    f.add_argument("--calendar", default="outputs/calendar.json")
+    f.add_argument("--out", default="outputs/catalysts_by_type.md")
+    f.set_defaults(fn=_format)
     m = sub.add_parser("mcp", help="Serve get_catalysts, get_changes and get_trial over stdio")
     m.set_defaults(fn=_mcp)
     args = p.parse_args(argv)

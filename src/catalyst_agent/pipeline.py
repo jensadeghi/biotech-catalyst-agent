@@ -18,6 +18,7 @@ from .models import Catalyst, Company, EnrollmentUpdate, FdaAction, FilingRef, S
 from .net import Http, TokenBucket
 from .resolve import resolve
 from .sources import ctgov, edgar, openfda, pubmed
+from . import grouping
 from .tracking import build_state
 
 log = logging.getLogger(__name__)
@@ -259,6 +260,7 @@ def run(opts: RunOptions | None = None) -> tuple[Snapshot, list, dict]:
         outdir = path("outputs")
         render.write_calendar_md(snap, outdir / "calendar.md")
         render.write_calendar_json(snap, outdir / "calendar.json")
+        grouping.write_from_json(outdir / "calendar.json", outdir / "catalysts_by_type.md")
         render.write_changes_md(changes, snap, prev.as_of if prev else None, outdir / "changes.md")
         render.write_run_report(snap, stats, outdir / "run_report.md")
     if opts.save_snapshot:
