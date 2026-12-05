@@ -1,0 +1,990 @@
+{
+ "as_of": "2026-12-05",
+ "company_guided": [],
+ "registry_implied": [
+  {
+   "expected_topline": "2026-12-30",
+   "ticker": "ARGX",
+   "nct_id": "NCT06742190",
+   "title": "A Study to Assess the Efficacy and Safety of Empasiprubart Versus IVIg in Adults With Multifocal Motor Neuropathy",
+   "phase": "Ph3",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "primary_completion": "2026-09",
+   "enrollment": 154,
+   "rating": "On track",
+   "rating_reasons": [
+    "Enrollment closed and primary completion has not slipped"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06742190"
+  },
+  {
+   "expected_topline": "2026-12-30",
+   "ticker": "BSX",
+   "nct_id": "NCT06451614",
+   "title": "SpaceIT Hydrogel System for Perirectal Spacing",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "primary_completion": "2026-09-30",
+   "enrollment": 230,
+   "rating": "On track",
+   "rating_reasons": [
+    "Enrollment closed and primary completion has not slipped"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06451614"
+  },
+  {
+   "expected_topline": "2026-12-30",
+   "ticker": "GKOS",
+   "nct_id": "NCT07400965",
+   "title": "Evaluation of the Safety and Efficacy of GLK-321 in Subjects With Demodex Blepharitis",
+   "phase": "Ph2",
+   "status": "RECRUITING",
+   "primary_completion": "2026-09",
+   "enrollment": 250,
+   "rating": "Overdue",
+   "rating_reasons": [
+    "Primary completion 2026-09 has passed but the status is still recruiting"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07400965"
+  },
+  {
+   "expected_topline": "2027-01-31",
+   "ticker": "PLSE",
+   "nct_id": "NCT07018596",
+   "title": "NS-PFA Catheter Ablation of Paroxysmal Atrial Fibrillation With the Pulse Biosciences CellFX System",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "primary_completion": "2026-10",
+   "enrollment": 215,
+   "rating": "Overdue",
+   "rating_reasons": [
+    "Primary completion 2026-10 has passed but the status is still recruiting"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07018596"
+  },
+  {
+   "expected_topline": "2027-03-31",
+   "ticker": "AXSM",
+   "nct_id": "NCT06413433",
+   "title": "Elucidating TAAR-1, Dopamine, and Norepinephrine in Binge Eating Disorder Using Solriamfetol",
+   "phase": "Ph3",
+   "status": "RECRUITING",
+   "primary_completion": "2026-12",
+   "enrollment": 450,
+   "rating": "At risk",
+   "rating_reasons": [
+    "Still enrolling with 1 months to primary completion, but the primary endpoint needs 3 months of follow-up"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06413433"
+  },
+  {
+   "expected_topline": "2027-03-31",
+   "ticker": "AXSM",
+   "nct_id": "NCT06568367",
+   "title": "Studying Solriamfetol Modulation of TAAR-1, Dopamine, and Norepinephrine in Shift Work Disorder (SUSTAIN)",
+   "phase": "Ph3",
+   "status": "RECRUITING",
+   "primary_completion": "2026-12",
+   "enrollment": 520,
+   "rating": "At risk",
+   "rating_reasons": [
+    "Still enrolling with 1 months to primary completion, but the primary endpoint needs 3 months of follow-up"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06568367"
+  },
+  {
+   "expected_topline": "2027-03-31",
+   "ticker": "PLSE",
+   "nct_id": "NCT06355063",
+   "title": "CellFX\u00ae nsPFA\u2122 Cardiac Surgery System to Treat Atrial Fibrillation",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "primary_completion": "2026-12-31",
+   "enrollment": 30,
+   "rating": "At risk",
+   "rating_reasons": [
+    "Still enrolling with 1 months to primary completion, but the primary endpoint needs 1 months of follow-up"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06355063"
+  },
+  {
+   "expected_topline": "2027-04-30",
+   "ticker": "BSX",
+   "nct_id": "NCT07187115",
+   "title": "A Global Study Comparing Pulsed Field Ablation With Electrographic Flow Mapping Versus Posterior Wall Ablation for Persistent Atrial Fibrillation",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "primary_completion": "2027-01",
+   "enrollment": 699,
+   "rating": "On track",
+   "rating_reasons": [
+    "Enrollment closed and primary completion has not slipped"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07187115"
+  },
+  {
+   "expected_topline": "2027-05-15",
+   "ticker": "BSX",
+   "nct_id": "NCT06510556",
+   "title": "Feasibility Study of the FARAFLEX Mapping and PFA System",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "primary_completion": "2027-02-15",
+   "enrollment": 250,
+   "rating": "At risk",
+   "rating_reasons": [
+    "Still enrolling with 2 months to primary completion, but the primary endpoint needs 12 months of follow-up"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06510556"
+  },
+  {
+   "expected_topline": "2027-06-30",
+   "ticker": "ARGX",
+   "nct_id": "NCT04833894",
+   "title": "Evaluating the Pharmacokinetics, Pharmacodynamics, and Safety of Efgartigimod Administered Intravenously in Children With Generalized Myasthenia Gravis",
+   "phase": "Ph2/Ph3",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "primary_completion": "2027-03",
+   "enrollment": 15,
+   "rating": "On track",
+   "rating_reasons": [
+    "Enrollment closed and primary completion has not slipped"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT04833894"
+  },
+  {
+   "expected_topline": "2027-06-30",
+   "ticker": "MNKD",
+   "nct_id": "NCT07224321",
+   "title": "INHALE-1st: Afrezza\u00ae For Youth With Newly-Diagnosed Type 1 Diabetes",
+   "phase": "Ph2",
+   "status": "RECRUITING",
+   "primary_completion": "2027-03",
+   "enrollment": 100,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07224321"
+  },
+  {
+   "expected_topline": "2027-07-30",
+   "ticker": "BSX",
+   "nct_id": "NCT06735534",
+   "title": "Repeat Ablation of Persistent Atrial Fibrillation, Including Mitral Isthmus Catheter Ablation, With the FARAPULSE Pulsed Field Ablation System",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "primary_completion": "2027-04",
+   "enrollment": 376,
+   "rating": "On track",
+   "rating_reasons": [
+    "Enrollment closed and primary completion has not slipped"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06735534"
+  },
+  {
+   "expected_topline": "2027-07-30",
+   "ticker": "GKOS",
+   "nct_id": "NCT07400952",
+   "title": "Placebo-controlled Study to Evaluate the Safety and Efficacy of GLK-221 Ophthalmic Solution in Subjects With Keratoconus",
+   "phase": "Ph2",
+   "status": "RECRUITING",
+   "primary_completion": "2027-04",
+   "enrollment": 100,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07400952"
+  },
+  {
+   "expected_topline": "2027-07-30",
+   "ticker": "PLSE",
+   "nct_id": "NCT07287176",
+   "title": "Prospective Evaluation of the Pulse Biosciences nPulse\u2122 Vybrance\u2122 Percutaneous Electrode System",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "primary_completion": "2027-04-30",
+   "enrollment": 103,
+   "rating": "On track",
+   "rating_reasons": [
+    "Enrollment closed and primary completion has not slipped"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07287176"
+  },
+  {
+   "expected_topline": "2027-07-30",
+   "ticker": "PLSE",
+   "nct_id": "NCT06959121",
+   "title": "CellFX\u00ae Nanosecond Pulsed Field Ablation (nsPFA)\u2122 Cardiac Surgery Clamp System to Treat Atrial Fibrillation",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "primary_completion": "2027-04",
+   "enrollment": 135,
+   "rating": "At risk",
+   "rating_reasons": [
+    "Still enrolling with 5 months to primary completion, but the primary endpoint needs 6 months of follow-up"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06959121"
+  },
+  {
+   "expected_topline": "2027-08-31",
+   "ticker": "GKOS",
+   "nct_id": "NCT06066645",
+   "title": "Travoprost Intraocular Implant + iStent Infinite",
+   "phase": "Ph4",
+   "status": "RECRUITING",
+   "primary_completion": "2027-05",
+   "enrollment": 150,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06066645"
+  },
+  {
+   "expected_topline": "2027-09-30",
+   "ticker": "BSX",
+   "nct_id": "NCT07353710",
+   "title": "A Study on the Acquisition of 2D ICE Images With the CHORUS IDx System in Subjects Undergoing an Ablation Procedure",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "primary_completion": "2027-06-30",
+   "enrollment": 200,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07353710"
+  },
+  {
+   "expected_topline": "2027-10-31",
+   "ticker": "ARGX",
+   "nct_id": "NCT06684847",
+   "title": "A Study of the Efficacy and Safety of Efgartigimod in Patients With Primary Sj\u00f6gren's Syndrome",
+   "phase": "Ph3",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "primary_completion": "2027-07",
+   "enrollment": 631,
+   "rating": "On track",
+   "rating_reasons": [
+    "Enrollment closed and primary completion has not slipped"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06684847"
+  },
+  {
+   "expected_topline": "2027-10-31",
+   "ticker": "BSX",
+   "nct_id": "NCT07015424",
+   "title": "Randomized Study on Transoral Outlet Reduction and Lifestyle Changes for Weight Regain After Gastric Bypass",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "primary_completion": "2027-07",
+   "enrollment": 108,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07015424"
+  },
+  {
+   "expected_topline": "2027-12-30",
+   "ticker": "ARGX",
+   "nct_id": "NCT06392386",
+   "title": "A Study of Efgartigimod PH20 SC in Children Between 2 and Less Than 18 Years of Age With Generalized Myasthenia Gravis",
+   "phase": "Ph2/Ph3",
+   "status": "RECRUITING",
+   "primary_completion": "2027-09",
+   "enrollment": 12,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06392386"
+  },
+  {
+   "expected_topline": "2027-12-30",
+   "ticker": "ARGX",
+   "nct_id": "NCT06920004",
+   "title": "A Study to Assess Efficacy and Safety of Empasiprubart Versus IVIg in Adults With CIDP",
+   "phase": "Ph3",
+   "status": "RECRUITING",
+   "primary_completion": "2027-09",
+   "enrollment": 218,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06920004"
+  },
+  {
+   "expected_topline": "2027-12-30",
+   "ticker": "GKOS",
+   "nct_id": "NCT07629557",
+   "title": "Evaluate the Safety and Feasibility of Same-Day Bilateral Epithelium-On Corneal Cross-Linking for Keratoconus",
+   "phase": "Ph4",
+   "status": "RECRUITING",
+   "primary_completion": "2027-09",
+   "enrollment": 15,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07629557"
+  },
+  {
+   "expected_topline": "2028-01-07",
+   "ticker": "ARGX",
+   "nct_id": "NCT07091630",
+   "title": "A Study to Assess the Efficacy and Safety of Empasiprubart in Adults With CIDP",
+   "phase": "Ph3",
+   "status": "RECRUITING",
+   "primary_completion": "2027-10-07",
+   "enrollment": 160,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07091630"
+  },
+  {
+   "expected_topline": "2028-01-31",
+   "ticker": "ARGX",
+   "nct_id": "NCT04812925",
+   "title": "A Phase 3 Study to Evaluate the Safety and Efficacy of Efgartigimod PH20 Subcutaneous in Adult Patients With Primary Immune Thrombocytopenia",
+   "phase": "Ph3",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "primary_completion": "2027-10",
+   "enrollment": 173,
+   "rating": "On track",
+   "rating_reasons": [
+    "Enrollment closed and primary completion has not slipped"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT04812925"
+  },
+  {
+   "expected_topline": "2028-01-31",
+   "ticker": "BSX",
+   "nct_id": "NCT07925359",
+   "title": "The Evaluation of User Experience With FARAVIEW\u2122 Technology of the OPAL HDx\u2122 Mapping System When Used With the FARAWAVE NAV\u2122 ULTRA Pulsed Field Ablation Catheter in the Treatment of Atrial Fibrillation",
+   "phase": "NA",
+   "status": "NOT_YET_RECRUITING",
+   "primary_completion": "2027-10",
+   "enrollment": 200,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07925359"
+  },
+  {
+   "expected_topline": "2028-02-29",
+   "ticker": "PLSE",
+   "nct_id": "NCT07912892",
+   "title": "Treating PHPT With the nPulse\u2122 Vybrance\u2122 PE System",
+   "phase": "NA",
+   "status": "NOT_YET_RECRUITING",
+   "primary_completion": "2027-11-30",
+   "enrollment": 15,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07912892"
+  },
+  {
+   "expected_topline": "2028-03-27",
+   "ticker": "ALNY",
+   "nct_id": "NCT07223203",
+   "title": "TRITON-PN: A Study to Evaluate the Efficacy and Safety of Nucresiran in Patients With Hereditary Transthyretin Amyloidosis With Polyneuropathy",
+   "phase": "Ph3",
+   "status": "RECRUITING",
+   "primary_completion": "2027-12-27",
+   "enrollment": 125,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07223203"
+  },
+  {
+   "expected_topline": "2028-03-30",
+   "ticker": "BSX",
+   "nct_id": "NCT07106970",
+   "title": "PVI Alone vs PVI and Linear Ablation for Persistent Atrial Fibrillation (PROMPT AF II)",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "primary_completion": "2027-12-30",
+   "enrollment": 640,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07106970"
+  },
+  {
+   "expected_topline": "2028-03-30",
+   "ticker": "MNKD",
+   "nct_id": "NCT07679893",
+   "title": "Phase 2 Clinical Trial of MNKD-201 (Nintedanib Dry Powder Inhalation) in Patients With Idiopathic Pulmonary Fibrosis",
+   "phase": "Ph2",
+   "status": "RECRUITING",
+   "primary_completion": "2027-12-30",
+   "enrollment": 153,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07679893"
+  },
+  {
+   "expected_topline": "2028-03-31",
+   "ticker": "AXSM",
+   "nct_id": "NCT07773883",
+   "title": "An Open-Label Study to Assess the Long-Term Safety of Solriamfetol in Children and Adolescents With ADHD",
+   "phase": "Ph3",
+   "status": "ENROLLING_BY_INVITATION",
+   "primary_completion": "2027-12",
+   "enrollment": 300,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07773883"
+  },
+  {
+   "expected_topline": "2028-03-31",
+   "ticker": "AXSM",
+   "nct_id": "NCT07766655",
+   "title": "Studying NMDA and Sigma-1 in Smoking Cessation Treatment (SUMMIT)",
+   "phase": "Ph3",
+   "status": "RECRUITING",
+   "primary_completion": "2027-12",
+   "enrollment": 705,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07766655"
+  },
+  {
+   "expected_topline": "2028-03-31",
+   "ticker": "AXSM",
+   "nct_id": "NCT06878976",
+   "title": "A Study to Assess the Long-term Safety and Efficacy of Solriamfetol in Subjects With Binge Eating Disorder",
+   "phase": "Ph3",
+   "status": "ENROLLING_BY_INVITATION",
+   "primary_completion": "2027-12",
+   "enrollment": 236,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06878976"
+  },
+  {
+   "expected_topline": "2028-03-31",
+   "ticker": "BSX",
+   "nct_id": "NCT04905069",
+   "title": "Effectiveness of the SpaceOAR Vue System in Subjects With Prostate Cancer",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "primary_completion": "2027-12",
+   "enrollment": 500,
+   "rating": "On track",
+   "rating_reasons": [
+    "Enrollment closed and primary completion has not slipped"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT04905069"
+  },
+  {
+   "expected_topline": "2028-03-31",
+   "ticker": "BSX",
+   "nct_id": "NCT04394546",
+   "title": "CHAMPION-AF Clinical Trial",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "primary_completion": "2027-12",
+   "enrollment": 3000,
+   "rating": "On track",
+   "rating_reasons": [
+    "Enrollment closed and primary completion has not slipped"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT04394546"
+  },
+  {
+   "expected_topline": "2028-04-30",
+   "ticker": "BSX",
+   "nct_id": "NCT07287436",
+   "title": "Elite AF IDE Trial (Elite AF)",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "primary_completion": "2028-01",
+   "enrollment": 400,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07287436"
+  },
+  {
+   "expected_topline": "2028-05-29",
+   "ticker": "BSX",
+   "nct_id": "NCT07444320",
+   "title": "Evaluation of Novel Waveforms Delivered Using the FARAPULSE\u2122 PFA System",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "primary_completion": "2028-02",
+   "enrollment": 200,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07444320"
+  },
+  {
+   "expected_topline": "2028-06-30",
+   "ticker": "ALNY",
+   "nct_id": "NCT06679946",
+   "title": "A Study to Evaluate Vutrisiran in Patients With Transthyretin Amyloidosis With Cardiomyopathy",
+   "phase": "Ph3",
+   "status": "ENROLLING_BY_INVITATION",
+   "primary_completion": "2028-03-31",
+   "enrollment": 700,
+   "rating": "At risk",
+   "rating_reasons": [
+    "Still enrolling with 16 months to primary completion, but the primary endpoint needs 36 months of follow-up"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06679946"
+  },
+  {
+   "expected_topline": "2028-06-30",
+   "ticker": "AXSM",
+   "nct_id": "NCT07398417",
+   "title": "Fibromyalgia Response With Esreboxetine Evaluated Using a Randomized Withdrawal Research Design",
+   "phase": "Ph3",
+   "status": "RECRUITING",
+   "primary_completion": "2028-03",
+   "enrollment": 620,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07398417"
+  },
+  {
+   "expected_topline": "2028-06-30",
+   "ticker": "BSX",
+   "nct_id": "NCT06959524",
+   "title": "AGENT DCB STANCE: Safety and Effectiveness Study of AGENT Drug-Coated Balloon Compared to Standard of Care Percutaneous Coronary Intervention (PCI) Treatment for de Novo Coronary Lesions",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "primary_completion": "2028-03",
+   "enrollment": 1616,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06959524"
+  },
+  {
+   "expected_topline": "2028-06-30",
+   "ticker": "GKOS",
+   "nct_id": "NCT07075718",
+   "title": "Phase 2 Trial to Evaluate the Safety and Efficacy of the Second Generation Travoprost Intracameral Implant",
+   "phase": "Ph2",
+   "status": "RECRUITING",
+   "primary_completion": "2028-03",
+   "enrollment": 110,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07075718"
+  },
+  {
+   "expected_topline": "2028-08-31",
+   "ticker": "AXSM",
+   "nct_id": "NCT07637162",
+   "title": "Open-Label Safety Study of AXS-14 in Subjects With Fibromyalgia",
+   "phase": "Ph3",
+   "status": "ENROLLING_BY_INVITATION",
+   "primary_completion": "2028-05",
+   "enrollment": 300,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07637162"
+  },
+  {
+   "expected_topline": "2028-09-30",
+   "ticker": "ARGX",
+   "nct_id": "NCT07570316",
+   "title": "A Study to Assess Efficacy and Safety of Efgartigimod PH20 SC PFS in Adult Participants With Graves' Disease",
+   "phase": "Ph3",
+   "status": "RECRUITING",
+   "primary_completion": "2028-06",
+   "enrollment": 230,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07570316"
+  },
+  {
+   "expected_topline": "2028-09-30",
+   "ticker": "ARGX",
+   "nct_id": "NCT07596849",
+   "title": "A Study to Assess Efficacy and Safety of Efgartigimod PH20 SC PFS in Adult Participants With Graves' Disease.",
+   "phase": "Ph3",
+   "status": "RECRUITING",
+   "primary_completion": "2028-06",
+   "enrollment": 230,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07596849"
+  },
+  {
+   "expected_topline": "2028-09-30",
+   "ticker": "ARGX",
+   "nct_id": "NCT06544499",
+   "title": "A Study to Assess the Efficacy and Safety of Efgartigimod IV in Adult Participants With Primary Immune Thrombocytopenia",
+   "phase": "Ph3",
+   "status": "RECRUITING",
+   "primary_completion": "2028-06",
+   "enrollment": 69,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06544499"
+  },
+  {
+   "expected_topline": "2028-09-30",
+   "ticker": "AXSM",
+   "nct_id": "NCT07717879",
+   "title": "Forward Treatment of Attention Deficit and Hyperactivity Using Solriamfetol (FOCUS-2)",
+   "phase": "Ph3",
+   "status": "RECRUITING",
+   "primary_completion": "2028-06-30",
+   "enrollment": 468,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07717879"
+  },
+  {
+   "expected_topline": "2028-09-30",
+   "ticker": "AXSM",
+   "nct_id": "NCT07717892",
+   "title": "Forward Treatment of Attention Deficit and Hyperactivity Using Solriamfetol (FOCUS-3)",
+   "phase": "Ph3",
+   "status": "RECRUITING",
+   "primary_completion": "2028-06-30",
+   "enrollment": 468,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07717892"
+  },
+  {
+   "expected_topline": "2028-09-30",
+   "ticker": "AXSM",
+   "nct_id": "NCT06223880",
+   "title": "A Study to Evaluate the Efficacy of AXS-05 Compared to Bupropion in Preventing the Relapse of Depressive Symptoms",
+   "phase": "Ph4",
+   "status": "RECRUITING",
+   "primary_completion": "2028-06",
+   "enrollment": 350,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT06223880"
+  },
+  {
+   "expected_topline": "2028-09-30",
+   "ticker": "BSX",
+   "nct_id": "NCT07195708",
+   "title": "Orbera365 Intragastric Balloon System (Abbreviated as'Orbera365')",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "primary_completion": "2028-06-30",
+   "enrollment": 144,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07195708"
+  },
+  {
+   "expected_topline": "2028-09-30",
+   "ticker": "GKOS",
+   "nct_id": "NCT07495852",
+   "title": "Trial to Evaluate the Safety and Efficacy of the Second Generation Travoprost Intracameral Implant",
+   "phase": "Ph3",
+   "status": "RECRUITING",
+   "primary_completion": "2028-06",
+   "enrollment": 510,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07495852"
+  },
+  {
+   "expected_topline": "2028-10-20",
+   "ticker": "BSX",
+   "nct_id": "NCT07575269",
+   "title": "Evaluation of the FARAFLEX Mapping and Pulsed Field Ablation System in Subjects With Atrial Fibrillation",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "primary_completion": "2028-07-20",
+   "enrollment": 571,
+   "rating": "Unknown",
+   "rating_reasons": [
+    "Enrolling, no enrollment numbers reported yet; timing still feasible"
+   ],
+   "company_guidance": null,
+   "guidance_vs_registry_months": null,
+   "url": "https://clinicaltrials.gov/study/NCT07575269"
+  }
+ ],
+ "fda_actions": [
+  {
+   "ticker": "MNKD",
+   "source": "drugsfda",
+   "application": "BLA022472",
+   "product": "AFREZZA",
+   "action": "Supplement 29 approved (Efficacy)",
+   "date": "2026-05-29",
+   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022472"
+  },
+  {
+   "ticker": "ARGX",
+   "source": "drugsfda",
+   "application": "BLA761195",
+   "product": "VYVGART",
+   "action": "Supplement 16 approved (Efficacy)",
+   "date": "2026-05-08",
+   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761195"
+  },
+  {
+   "ticker": "ARGX",
+   "source": "drugsfda",
+   "application": "BLA761304",
+   "product": "VYVGART HYTRULO",
+   "action": "Supplement 18 approved (Efficacy)",
+   "date": "2026-05-08",
+   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761304"
+  },
+  {
+   "ticker": "BSX",
+   "source": "pma",
+   "application": "P130030",
+   "product": "REBEL PLATINUM CHROMIUM CORONARY STENT SYSTEM MONORAIL AND OVER THE WIRE",
+   "action": "Original PMA: APPR",
+   "date": "2026-03-10",
+   "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P130030"
+  },
+  {
+   "ticker": "BSX",
+   "source": "pma",
+   "application": "P200029/S011",
+   "product": "TheraSphere",
+   "action": "Panel Track: APPR (Labeling Change - Indications/instructions/shelf life/tradename)",
+   "date": "2026-02-10",
+   "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P200029S011"
+  },
+  {
+   "ticker": "GKOS",
+   "source": "drugsfda",
+   "application": "NDA218010",
+   "product": "IDOSE TR",
+   "action": "Supplement 4 approved (Efficacy)",
+   "date": "2026-01-27",
+   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218010"
+  },
+  {
+   "ticker": "MNKD",
+   "source": "drugsfda",
+   "application": "BLA022472",
+   "product": "AFREZZA",
+   "action": "Supplement 27 approved (Efficacy)",
+   "date": "2026-01-23",
+   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022472"
+  },
+  {
+   "ticker": "ARGX",
+   "source": "drugsfda",
+   "application": "BLA761195",
+   "product": "VYVGART",
+   "action": "Supplement 12 approved (Efficacy)",
+   "date": "2025-10-17",
+   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761195"
+  },
+  {
+   "ticker": "ARGX",
+   "source": "drugsfda",
+   "application": "BLA761304",
+   "product": "VYVGART HYTRULO",
+   "action": "Supplement 10 approved (Efficacy)",
+   "date": "2025-10-17",
+   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761304"
+  },
+  {
+   "ticker": "GKOS",
+   "source": "drugsfda",
+   "application": "NDA219910",
+   "product": "EPIOXA HD/EPIOXA KIT",
+   "action": "Original approval (Type 5 - New Formulation or New Manufacturer)",
+   "date": "2025-10-17",
+   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219910"
+  },
+  {
+   "ticker": "BSX",
+   "source": "pma",
+   "application": "P130013/S074",
+   "product": "WATCHMAN FLX Left Atrial Appendage (LAA) Closure Technology, WATCHMAN FLX Left Atrial Appendage Closure Device with Deli",
+   "action": "Panel Track: APPR (Labeling Change - Indications/instructions/shelf life/tradename)",
+   "date": "2025-07-16",
+   "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P130013S074"
+  },
+  {
+   "ticker": "ARGX",
+   "source": "drugsfda",
+   "application": "BLA761304",
+   "product": "VYVGART HYTRULO",
+   "action": "Supplement 8 approved (Efficacy)",
+   "date": "2025-04-10",
+   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761304"
+  },
+  {
+   "ticker": "ALNY",
+   "source": "drugsfda",
+   "application": "NDA215515",
+   "product": "AMVUTTRA",
+   "action": "Supplement 6 approved (Efficacy)",
+   "date": "2025-03-20",
+   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215515"
+  },
+  {
+   "ticker": "BSX",
+   "source": "pma",
+   "application": "P150003/S105",
+   "product": "SYNERGY XD Everolimus Eluting Platinum Chromium Coronary Stent System, SYNERGY SHIELD Everolimus Eluting Platinum Chromi",
+   "action": "Panel Track: APPR (Labeling Change - Indications/instructions/shelf life/tradename)",
+   "date": "2025-01-27",
+   "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P150003S105"
+  }
+ ],
+ "ratings": {
+  "At risk": 11,
+  "Unknown": 37,
+  "On track": 25,
+  "Overdue": 6
+ }
+}
