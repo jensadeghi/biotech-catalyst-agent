@@ -1,0 +1,106 @@
+name: ci
+
+on:
+  push:
+    branches-ignore: [ci-smoke-output]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Run the whole watchlist instead of the smoke subset"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  id-token: write   # keyless Anthropic auth (workload identity federation)
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+
+  # Runs the real pipeline against the live sources on a few tickers and publishes what it produced to the
+  # ci-smoke-output branch, so a run can be inspected without downloading artifacts.
+  smoke:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360   # a full run waits on the LLM batch
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}   # optional; falls back to the owner's GitHub no-reply address
+      API_KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}   # fallback when workload identity is not set up
+      WIF_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID || secrets.ANTHROPIC_FEDERATION_RULE_ID }}
+      WIF_ORG_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID || secrets.ANTHROPIC_ORGANIZATION_ID }}
+      WIF_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID || secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      WIF_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID || secrets.ANTHROPIC_WORKSPACE_ID }}
+      OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+      NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+      TICKERS: PLSE,MNKD,ADMA,AXSM,GKOS,BSX,ARGX,ALNY
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt && pip install -e .
+      - name: Pick scope
+        run: |
+          # The LLM steps cost money, so they only run on a full run ([full-run] in the commit message or the
+          # "full" input). Everyday pushes test the free sources on the smoke tickers.
+          if [ "${{ inputs.full }}" = "true" ] || git log -1 --pretty=%B | grep -q "\[full-run\]"; then
+            echo "SCOPE=" >> "$GITHUB_ENV"
+            echo "FULL=1" >> "$GITHUB_ENV"
+          else
+            echo "SCOPE=--tickers $TICKERS" >> "$GITHUB_ENV"
+            echo "LLM=--no-llm" >> "$GITHUB_ENV"
+          fi
+      - name: Capture real fixtures
+        continue-on-error: true
+        run: python scripts/capture_fixtures.py PLSE 2>&1 | tee capture.log
+      - name: Bootstrap sponsors
+        continue-on-error: true
+        run: catalyst-agent bootstrap $SCOPE 2>&1 | tee bootstrap.log
+      - name: Run pipeline
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          if [ "$FULL" = 1 ]; then
+            for v in WIF_RULE_ID WIF_ORG_ID WIF_SERVICE_ACCOUNT_ID WIF_WORKSPACE_ID API_KEY_SECRET; do
+              if [ -n "${!v}" ]; then echo "$v: set"; else echo "$v: not set"; fi
+            done | tee llm_auth.log
+            . scripts/ci_llm_auth.sh > >(tee -a llm_auth.log) 2>&1
+            echo "LLM_AUTH=$LLM_AUTH" | tee -a llm_auth.log
+            # A full run is the one that pays for the LLM steps; without credentials, stop instead of
+            # spending hours on a run that skips them.
+            if [ "$LLM_AUTH" = none ]; then echo "exit no-llm-credentials" > run.failed; touch run.log; exit 0; fi
+          fi
+          catalyst-agent run $SCOPE $LLM 2>&1 | tee run.log || echo "exit $?" > run.failed
+      - name: Show run report on the Actions page
+        if: always()
+        run: |
+          if [ -f llm_auth.log ]; then echo "LLM sign-in: \`$(grep '^LLM_AUTH=' llm_auth.log | cut -d= -f2)\`" >> "$GITHUB_STEP_SUMMARY"; fi
+          test -f outputs/run_report.md && cat outputs/run_report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Publish to ci-smoke-output
+        if: always()
+        run: |
+          mkdir -p /tmp/pub && cp -r outputs tests/fixtures/real sponsors.yaml *.log run.failed /tmp/pub/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin ci-smoke-output || true
+          # the capture step rewrote tracked fixtures; drop working-tree changes (already copied) so the switch works
+          git reset -q --hard && git clean -fdq
+          git switch --orphan smoke-tmp
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/pub/. .
+          echo "${GITHUB_SHA} $(date -u +%FT%TZ)" > SOURCE_COMMIT
+          git add -A && git commit -qm "smoke output for ${GITHUB_SHA}"
+          git push -f origin HEAD:ci-smoke-output
+      - name: Fail if the real-data run crashed
+        run: |
+          test -f /tmp/pub/run.log || { echo "::error::no run.log"; exit 1; }
+          if [ -f /tmp/pub/run.failed ]; then echo "::error::pipeline run crashed, see ci-smoke-output/run.log"; exit 1; fi
