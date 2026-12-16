@@ -1,0 +1,64 @@
+name: catalysts
+
+# Manual runs only for now. To run monthly (1st at 11:00 UTC, 6 AM Eastern), add under `on:`
+#   schedule:
+#     - cron: "0 11 1 * *"
+on:
+  workflow_dispatch:
+    inputs:
+      no_llm:
+        description: "Skip the LLM steps"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  id-token: write   # keyless Anthropic auth (workload identity federation)
+
+concurrency:
+  group: catalysts
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      API_KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}   # fallback when workload identity is not set up
+      WIF_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID || secrets.ANTHROPIC_FEDERATION_RULE_ID }}
+      WIF_ORG_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID || secrets.ANTHROPIC_ORGANIZATION_ID }}
+      WIF_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID || secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      WIF_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID || secrets.ANTHROPIC_WORKSPACE_ID }}
+      OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+      NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt && pip install -e .
+      - name: Restore document cache
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: sec-docs-${{ github.run_id }}
+          restore-keys: sec-docs-
+      - name: Check secrets
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then echo "::notice::SEC_USER_AGENT not set; using the repo owner's GitHub no-reply address"; fi
+      - name: Run
+        run: |
+          FLAGS=""
+          if [ "${{ inputs.no_llm }}" = "true" ]; then FLAGS="--no-llm"; else . scripts/ci_llm_auth.sh; [ "$LLM_AUTH" = none ] && FLAGS="--no-llm"; fi
+          catalyst-agent run $FLAGS
+      - name: Show run report on the Actions page
+        if: always()
+        run: test -f outputs/run_report.md && cat outputs/run_report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Commit snapshot and outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshots outputs
+          git diff --cached --quiet && exit 0
+          git commit -m "Catalyst run $(date -u +%F)"
+          git push

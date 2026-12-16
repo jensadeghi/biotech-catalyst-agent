@@ -1,0 +1,9 @@
+# Manual fixes applied on top of the automatic sponsor matching in `catalyst-agent bootstrap`.
+# add: exact ClinicalTrials.gov lead-sponsor names to accept. exclude: case-insensitive substrings to reject.
+overrides:
+  MRK:
+    exclude: ["KGaA", "Darmstadt", "Merck Serono"]   # Merck KGaA is a different company
+  GSK:
+    add: ["GlaxoSmithKline"]
+  JNJ:
+    add: ["Janssen Research & Development, LLC"]

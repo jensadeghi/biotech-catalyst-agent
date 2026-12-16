@@ -1,0 +1,2135 @@
+# Watchlist built from Jen's Healthcare Equities Coverage Map (2026-12-03) plus the original-spec names.
+# status: sec = resolve CIK and read 8-K/6-K; no_sec = foreign, trials and FDA only; unverified = ticker to be checked;
+# private = trials only; pending_deal / inactive = see note. tier drives trial scope (see config.yaml).
+companies:
+- ticker: A
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Tools & diagnostics
+- ticker: ABBV
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  - Neuro, psychiatry & eye
+  - Immunology & inflammation
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Antibody-drug conjugates
+  - Heme (myeloma, AML, lymphoma)
+  - Ovarian & other solid tumors
+  - MDD / treatment-resistant depression
+  - Schizophrenia & bipolar
+  - TL1A & IBD
+  - IL-17 & dermatology
+  - Aesthetics & breast implants
+  sponsor_aliases:
+  - Allergan
+  - ImmunoGen
+- ticker: ABT
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  - Neuro, psychiatry & eye
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - TAVR & structural heart
+  - EP / pulsed field ablation
+  - Left atrial appendage closure
+  - Heart failure & transplant
+  - Neuromodulation
+  - Diabetes tech
+- ticker: ABVX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - TL1A & IBD
+- ticker: ACAD
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Alzheimer's & Parkinson's
+- ticker: ACLX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Cell therapy & T-cell engagers
+  - Heme (myeloma, AML, lymphoma)
+- ticker: ADMA
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - Plasma & immunoglobulins
+- ticker: Akeso
+  name: Akeso
+  tier: smid
+  status: no_sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - PD-1xVEGF bispecifics
+- ticker: ALKS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Schizophrenia & bipolar
+  - Epilepsy, tremor & sleep
+- ticker: ALLO
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Cell therapy & T-cell engagers
+- ticker: ALMS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - Oral IL-23 & TYK2
+- ticker: ALNY
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Hypertension drugs
+  - HCM & ATTR cardiomyopathy
+  - Gene editing & genetic medicine
+- ticker: ALT
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - 'Obesity: incretins'
+  - MASH & liver
+- ticker: AMGN
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - RAS & precision orals
+  - Cell therapy & T-cell engagers
+  - 'Obesity: incretins'
+  - Lipids & Lp(a)
+- ticker: ANVS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Alzheimer's & Parkinson's
+- ticker: AORT
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Heart failure & transplant
+- ticker: APGE
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - Type 2 / STAT6
+  - Respiratory inflammation
+- ticker: ARGX
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - FcRn, B-cell & autoimmune CAR-T
+- ticker: ARQT
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - IL-17 & dermatology
+- ticker: ARVN
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Breast (HR+, HER2)
+- ticker: ARWR
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Lipids & Lp(a)
+  - Gene editing & genetic medicine
+- ticker: ATAI
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - MDD / treatment-resistant depression
+- ticker: ATRC
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Left atrial appendage closure
+- ticker: AUTL
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Cell therapy & T-cell engagers
+- ticker: AVR
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - TAVR & structural heart
+- ticker: AXGN
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Pain & nerve repair
+- ticker: AXSM
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - MDD / treatment-resistant depression
+- ticker: AZN
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  - Cardiometabolic, obesity & pulmonary
+  - Immunology & inflammation
+  sub_areas:
+  - Antibody-drug conjugates
+  - Radiopharma
+  - Lung (NSCLC)
+  - Breast (HR+, HER2)
+  - Prostate & bladder
+  - GI & pancreatic
+  - 'Obesity: amylin & muscle'
+  - Lipids & Lp(a)
+  - Hypertension drugs
+  - Respiratory inflammation
+- ticker: BAX
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Hospital & critical care
+- ticker: BBIO
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - HCM & ATTR cardiomyopathy
+- ticker: BBNX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Diabetes tech
+- ticker: BDTX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - RAS & precision orals
+  - Lung (NSCLC)
+- ticker: BDX
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Hospital & critical care
+- ticker: BEAM
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Gene editing & genetic medicine
+- ticker: BFLY
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Imaging & monitoring
+- ticker: BIIB
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Alzheimer's & Parkinson's
+  - Neuromuscular & rare neuro
+  - Ophthalmology
+  sponsor_aliases:
+  - Apellis Pharmaceuticals
+- ticker: BMY
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  - Neuro, psychiatry & eye
+  - Cardiometabolic, obesity & pulmonary
+  - Immunology & inflammation
+  sub_areas:
+  - PD-1xVEGF bispecifics
+  - RAS & precision orals
+  - Cell therapy & T-cell engagers
+  - Radiopharma
+  - Heme (myeloma, AML, lymphoma)
+  - Schizophrenia & bipolar
+  - HCM & ATTR cardiomyopathy
+  - Oral IL-23 & TYK2
+  sponsor_aliases:
+  - Karuna Therapeutics
+- ticker: BNTX
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - PD-1xVEGF bispecifics
+  - Checkpoints, vaccines & oncolytics
+- ticker: BSX
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Cardiovascular devices
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - EP / pulsed field ablation
+  - Left atrial appendage closure
+  - Thrombectomy & neurovascular
+  - Renal denervation
+  - Neuromodulation
+  sponsor_aliases:
+  - Penumbra
+- ticker: CABA
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - FcRn, B-cell & autoimmune CAR-T
+- ticker: CATX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Radiopharma
+- ticker: CELC
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - RAS & precision orals
+  - Breast (HR+, HER2)
+- ticker: CGEM
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - FcRn, B-cell & autoimmune CAR-T
+- ticker: CGON
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Checkpoints, vaccines & oncolytics
+  - Prostate & bladder
+- ticker: CMPS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - MDD / treatment-resistant depression
+- ticker: Conformal
+  name: Conformal Medical
+  tier: private
+  status: private
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Left atrial appendage closure
+- ticker: CORT
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Ovarian & other solid tumors
+- ticker: CRSP
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Gene editing & genetic medicine
+- ticker: CSL
+  name: CSL Behring
+  tier: large
+  status: no_sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - Plasma & immunoglobulins
+- ticker: CVRX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Heart failure & transplant
+- ticker: CYTK
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - HCM & ATTR cardiomyopathy
+- ticker: Daiichi
+  name: Daiichi Sankyo
+  tier: large
+  status: no_sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Antibody-drug conjugates
+- ticker: DFTX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - MDD / treatment-resistant depression
+- ticker: DHR
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Imaging & monitoring
+  - Tools & diagnostics
+- ticker: Dizal
+  name: Dizal
+  tier: smid
+  status: unverified
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Lung (NSCLC)
+- ticker: DNLI
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Alzheimer's & Parkinson's
+- ticker: Duality Bio
+  name: Duality Biologics
+  tier: smid
+  status: unverified
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Antibody-drug conjugates
+- ticker: DXCM
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Diabetes tech
+- ticker: DYN
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Neuromuscular & rare neuro
+- ticker: Eisai
+  name: Eisai
+  tier: large
+  status: no_sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Alzheimer's & Parkinson's
+- ticker: EOLS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Aesthetics & breast implants
+- ticker: ERAS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - RAS & precision orals
+- ticker: ESPR
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - Lipids & Lp(a)
+- ticker: ESTA
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Aesthetics & breast implants
+- ticker: EW
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - TAVR & structural heart
+- ticker: EWTX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - HCM & ATTR cardiomyopathy
+- ticker: EXEL
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Ovarian & other solid tumors
+- ticker: EYPT
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Ophthalmology
+- ticker: Field Medical
+  name: Field Medical
+  tier: private
+  status: private
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - EP / pulsed field ablation
+- ticker: Galderma
+  name: Galderma
+  tier: large
+  status: no_sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Aesthetics & breast implants
+- ticker: GEHC
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Imaging & monitoring
+- ticker: GERN
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Heme (myeloma, AML, lymphoma)
+- ticker: GH
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Tools & diagnostics
+- ticker: GHRS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - MDD / treatment-resistant depression
+- ticker: GILD
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  - Immunology & inflammation
+  sub_areas:
+  - Antibody-drug conjugates
+  - Cell therapy & T-cell engagers
+  - Oral IL-23 & TYK2
+  - Type 2 / STAT6
+  sponsor_aliases:
+  - Kite
+- ticker: GKOS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Ophthalmology
+- ticker: GMAB
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Heme (myeloma, AML, lymphoma)
+- ticker: GMED
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Robotics & ortho
+- ticker: GOSS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - Pulmonary hypertension
+- ticker: GPCR
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - 'Obesity: incretins'
+- ticker: GRFS
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - Plasma & immunoglobulins
+- ticker: GSK
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - MASH & liver
+- ticker: HRMY
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Epilepsy, tremor & sleep
+- ticker: HYPR
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Imaging & monitoring
+- ticker: IBRX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Checkpoints, vaccines & oncolytics
+- ticker: ICUI
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Hospital & critical care
+- ticker: IDYA
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Antibody-drug conjugates
+- ticker: ILMN
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Tools & diagnostics
+- ticker: IMCR
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Cell therapy & T-cell engagers
+- ticker: Imperative Care
+  name: Imperative Care
+  tier: private
+  status: private
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Thrombectomy & neurovascular
+- ticker: IMVT
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - FcRn, B-cell & autoimmune CAR-T
+- ticker: INMD
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Aesthetics & breast implants
+- ticker: INSM
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - Respiratory inflammation
+- ticker: INSP
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Neuromodulation
+- ticker: IONS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - Neuromuscular & rare neuro
+  - Lipids & Lp(a)
+- ticker: IOVA
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Checkpoints, vaccines & oncolytics
+- ticker: IRTC
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Imaging & monitoring
+- ticker: ISRG
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Robotics & ortho
+- ticker: IVA
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - MASH & liver
+- ticker: JANX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Cell therapy & T-cell engagers
+  - Prostate & bladder
+- ticker: JAZZ
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - GI & pancreatic
+  - Epilepsy, tremor & sleep
+- ticker: JenaValve
+  name: JenaValve Technology
+  tier: private
+  status: private
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - TAVR & structural heart
+- ticker: JNJ
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  - Cardiovascular devices
+  - Neuro, psychiatry & eye
+  - Immunology & inflammation
+  sub_areas:
+  - Cell therapy & T-cell engagers
+  - Lung (NSCLC)
+  - Heme (myeloma, AML, lymphoma)
+  - Prostate & bladder
+  - EP / pulsed field ablation
+  - Thrombectomy & neurovascular
+  - Heart failure & transplant
+  - MDD / treatment-resistant depression
+  - Oral IL-23 & TYK2
+  - FcRn, B-cell & autoimmune CAR-T
+  sponsor_aliases:
+  - Shockwave Medical
+  - Abiomed
+  - Janssen
+- ticker: Kailera
+  name: Kailera Therapeutics
+  tier: private
+  status: private
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - 'Obesity: amylin & muscle'
+- ticker: Kardium
+  name: Kardium
+  tier: private
+  status: private
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - EP / pulsed field ablation
+- ticker: Kelun-Biotech
+  name: Kelun-Biotech
+  tier: smid
+  status: unverified
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Antibody-drug conjugates
+- ticker: KOD
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Ophthalmology
+- ticker: KROS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - Pulmonary hypertension
+- ticker: KURA
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Heme (myeloma, AML, lymphoma)
+- ticker: KYMR
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - Type 2 / STAT6
+- ticker: KYTX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - FcRn, B-cell & autoimmune CAR-T
+- ticker: LB Pharma
+  name: LB Pharmaceuticals
+  tier: smid
+  status: unverified
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Schizophrenia & bipolar
+- ticker: LEGN
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Cell therapy & T-cell engagers
+  - Heme (myeloma, AML, lymphoma)
+- ticker: LIVN
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Neuromodulation
+- ticker: LLY
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  - Neuro, psychiatry & eye
+  - Cardiometabolic, obesity & pulmonary
+  - Immunology & inflammation
+  sub_areas:
+  - Antibody-drug conjugates
+  - RAS & precision orals
+  - Radiopharma
+  - Breast (HR+, HER2)
+  - Ovarian & other solid tumors
+  - Alzheimer's & Parkinson's
+  - Epilepsy, tremor & sleep
+  - 'Obesity: incretins'
+  - Diabetes drugs & insulin
+  - Lipids & Lp(a)
+  - MASH & liver
+  - IL-17 & dermatology
+  sponsor_aliases:
+  - Centessa Pharmaceuticals
+- ticker: LNTH
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Radiopharma
+  - Prostate & bladder
+- ticker: LQDA
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - Pulmonary hypertension
+- ticker: LXRX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Pain & nerve repair
+- ticker: MDGL
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - MASH & liver
+- ticker: MDT
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Cardiovascular devices
+  - Neuro, psychiatry & eye
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - TAVR & structural heart
+  - EP / pulsed field ablation
+  - Renal denervation
+  - Neuromodulation
+  - Robotics & ortho
+  sponsor_aliases:
+  - Affera
+- ticker: MDXG
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Wound care & regenerative
+- ticker: MiniMed
+  name: MiniMed
+  tier: large
+  status: no_sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Diabetes tech
+- ticker: MLTX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - IL-17 & dermatology
+- ticker: MLYS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - Hypertension drugs
+- ticker: MNKD
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - Diabetes drugs & insulin
+  - Pulmonary hypertension
+- ticker: MRK
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  - Cardiometabolic, obesity & pulmonary
+  - Immunology & inflammation
+  sub_areas:
+  - PD-1xVEGF bispecifics
+  - Antibody-drug conjugates
+  - Checkpoints, vaccines & oncolytics
+  - Lung (NSCLC)
+  - GI & pancreatic
+  - Ovarian & other solid tumors
+  - Lipids & Lp(a)
+  - Pulmonary hypertension
+  - TL1A & IBD
+  - Respiratory inflammation
+- ticker: MRNA
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Checkpoints, vaccines & oncolytics
+- ticker: NAMS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - Lipids & Lp(a)
+- ticker: NBIX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Schizophrenia & bipolar
+- ticker: NPCE
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Neuromodulation
+- ticker: NRIX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - Type 2 / STAT6
+- ticker: NTLA
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - HCM & ATTR cardiomyopathy
+  - Gene editing & genetic medicine
+- ticker: NTRA
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Tools & diagnostics
+- ticker: NUVL
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - RAS & precision orals
+  - Lung (NSCLC)
+- ticker: NVO
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - 'Obesity: incretins'
+  - 'Obesity: amylin & muscle'
+  - Diabetes drugs & insulin
+  - MASH & liver
+  sponsor_aliases:
+  - Akero Therapeutics
+- ticker: NVS
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  - Neuro, psychiatry & eye
+  - Cardiometabolic, obesity & pulmonary
+  - Immunology & inflammation
+  sub_areas:
+  - Radiopharma
+  - Breast (HR+, HER2)
+  - Prostate & bladder
+  - Neuromuscular & rare neuro
+  - Lipids & Lp(a)
+  - IL-17 & dermatology
+  - IgA nephropathy & renal
+  sponsor_aliases:
+  - Avidity Biosciences
+- ticker: OCGN
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Ophthalmology
+- ticker: OCUL
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Ophthalmology
+- ticker: OLMA
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Breast (HR+, HER2)
+- ticker: ONC
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Heme (myeloma, AML, lymphoma)
+- ticker: ONCR
+  tier: smid
+  status: inactive
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Oncology
+  sub_areas:
+  - Checkpoints, vaccines & oncolytics
+  note: Wound down; kept as inactive.
+- ticker: ORGO
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Wound care & regenerative
+- ticker: OTSKY
+  name: Otsuka
+  tier: large
+  status: no_sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - IgA nephropathy & renal
+  sponsor_aliases:
+  - Recor Medical
+- ticker: PEN
+  tier: smid
+  status: pending_deal
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Thrombectomy & neurovascular
+  note: Being acquired by BSX (announced 2026-01-15); fold into BSX once delisted.
+- ticker: PFE
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - PD-1xVEGF bispecifics
+  - Antibody-drug conjugates
+  - Breast (HR+, HER2)
+  - Prostate & bladder
+  - 'Obesity: incretins'
+  - HCM & ATTR cardiomyopathy
+  sponsor_aliases:
+  - Metsera
+- ticker: PHG
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Imaging & monitoring
+- ticker: PLSE
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - EP / pulsed field ablation
+- ticker: PODD
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Diabetes tech
+- ticker: PRAX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Epilepsy, tremor & sleep
+- ticker: PRCT
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Robotics & ortho
+- ticker: PRME
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Gene editing & genetic medicine
+- ticker: PRTA
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Alzheimer's & Parkinson's
+- ticker: PTCT
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Neuromuscular & rare neuro
+- ticker: PTGX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - Oral IL-23 & TYK2
+- ticker: RAPP
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Schizophrenia & bipolar
+- ticker: RCUS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - GI & pancreatic
+- ticker: Recor
+  name: Recor Medical
+  tier: smid
+  status: no_sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Renal denervation
+  note: Otsuka subsidiary; tracked by sponsor name.
+- ticker: REGN
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  - Neuro, psychiatry & eye
+  - Cardiometabolic, obesity & pulmonary
+  - Immunology & inflammation
+  sub_areas:
+  - Cell therapy & T-cell engagers
+  - Checkpoints, vaccines & oncolytics
+  - Ophthalmology
+  - 'Obesity: amylin & muscle'
+  - Type 2 / STAT6
+  - Respiratory inflammation
+- ticker: REPL
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Checkpoints, vaccines & oncolytics
+- ticker: RLAY
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Breast (HR+, HER2)
+- ticker: Roche
+  name: Hoffmann-La Roche
+  tier: large
+  status: no_sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  - Cardiometabolic, obesity & pulmonary
+  - Immunology & inflammation
+  sub_areas:
+  - Alzheimer's & Parkinson's
+  - Neuromuscular & rare neuro
+  - Ophthalmology
+  - 'Obesity: incretins'
+  - 'Obesity: amylin & muscle'
+  - Hypertension drugs
+  - MASH & liver
+  - TL1A & IBD
+  sponsor_aliases:
+  - 89bio
+  - Genentech
+- ticker: RVMD
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - RAS & precision orals
+  - Lung (NSCLC)
+  - GI & pancreatic
+- ticker: RVTY
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Tools & diagnostics
+- ticker: SANA
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - Diabetes drugs & insulin
+- ticker: SENS
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Diabetes tech
+- ticker: SIBN
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Robotics & ortho
+- ticker: Siemens Healthineers
+  name: Siemens Healthineers
+  tier: large
+  status: no_sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Imaging & monitoring
+- ticker: SMMT
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - PD-1xVEGF bispecifics
+  - Lung (NSCLC)
+  - GI & pancreatic
+- ticker: SNDX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Heme (myeloma, AML, lymphoma)
+- ticker: SNN
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Wound care & regenerative
+- ticker: SNY
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  - Immunology & inflammation
+  sub_areas:
+  - Diabetes drugs & insulin
+  - TL1A & IBD
+  - Type 2 / STAT6
+  - Respiratory inflammation
+- ticker: SOLV
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Wound care & regenerative
+- ticker: SoniVie
+  name: SoniVie
+  tier: private
+  status: private
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Renal denervation
+- ticker: SRPT
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Neuromuscular & rare neuro
+  - Gene editing & genetic medicine
+- ticker: SRRK
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - Neuromuscular & rare neuro
+  - 'Obesity: amylin & muscle'
+- ticker: SUPN
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - MDD / treatment-resistant depression
+- ticker: SYK
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Thrombectomy & neurovascular
+  - Robotics & ortho
+  sponsor_aliases:
+  - Inari Medical
+- ticker: SYRE
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - TL1A & IBD
+- ticker: TAK
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  - Immunology & inflammation
+  sub_areas:
+  - Epilepsy, tremor & sleep
+  - Oral IL-23 & TYK2
+  - Plasma & immunoglobulins
+- ticker: TEM
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Tools & diagnostics
+- ticker: TEVA
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  - Immunology & inflammation
+  sub_areas:
+  - Schizophrenia & bipolar
+  - TL1A & IBD
+- ticker: TFX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: true
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Thrombectomy & neurovascular
+  - Hospital & critical care
+- ticker: TGTX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - FcRn, B-cell & autoimmune CAR-T
+- ticker: TIL
+  tier: smid
+  status: unverified
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - PD-1xVEGF bispecifics
+  note: Ticker flagged unverified in the Coverage Map; company name unknown.
+- ticker: TLX
+  name: Telix Pharmaceuticals
+  tier: smid
+  status: unverified
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Radiopharma
+- ticker: TMDX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiovascular devices
+  sub_areas:
+  - Heart failure & transplant
+- ticker: TMO
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Tools & diagnostics
+- ticker: TNDM
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Diabetes tech
+- ticker: TVTX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - IgA nephropathy & renal
+- ticker: TWST
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Tools & diagnostics
+- ticker: UCB
+  name: UCB
+  tier: large
+  status: no_sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - FcRn, B-cell & autoimmune CAR-T
+  - IL-17 & dermatology
+- ticker: UPB
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - Type 2 / STAT6
+  - Respiratory inflammation
+- ticker: URGN
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Prostate & bladder
+- ticker: UTHR
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - Pulmonary hypertension
+- ticker: VERA
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - IgA nephropathy & renal
+- ticker: Verdiva
+  name: Verdiva Bio
+  tier: private
+  status: private
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - 'Obesity: amylin & muscle'
+- ticker: VIR
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Cell therapy & T-cell engagers
+- ticker: VKTX
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - 'Obesity: incretins'
+- ticker: VRTX
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  - Cardiometabolic, obesity & pulmonary
+  - Immunology & inflammation
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Pain & nerve repair
+  - Diabetes drugs & insulin
+  - IgA nephropathy & renal
+  - Gene editing & genetic medicine
+- ticker: VYGR
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Alzheimer's & Parkinson's
+- ticker: WHWK
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Antibody-drug conjugates
+- ticker: WVE
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - 'Obesity: amylin & muscle'
+- ticker: XENE
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Neuro, psychiatry & eye
+  sub_areas:
+  - Epilepsy, tremor & sleep
+- ticker: XNCR
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Immunology & inflammation
+  sub_areas:
+  - TL1A & IBD
+- ticker: ZBH
+  tier: large
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Specialty medtech, genetic medicine & tools
+  sub_areas:
+  - Robotics & ortho
+- ticker: ZEAL
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Cardiometabolic, obesity & pulmonary
+  sub_areas:
+  - 'Obesity: incretins'
+- ticker: ZYME
+  tier: smid
+  status: sec
+  group: coverage_map
+  prior_coverage: false
+  arenas:
+  - Oncology
+  sub_areas:
+  - Antibody-drug conjugates
+  - GI & pancreatic
+  - Ovarian & other solid tumors
+- ticker: NBXT
+  tier: smid
+  status: sec
+  group: original_spec
+  prior_coverage: false
+  arenas: []
+  sub_areas: []
+- ticker: GNLX
+  tier: smid
+  status: sec
+  group: original_spec
+  prior_coverage: false
+  arenas: []
+  sub_areas: []
+- ticker: RLMD
+  tier: smid
+  status: sec
+  group: original_spec
+  prior_coverage: false
+  arenas: []
+  sub_areas: []

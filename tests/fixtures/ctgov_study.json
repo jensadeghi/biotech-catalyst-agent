@@ -1,0 +1,19 @@
+{
+ "protocolSection": {
+  "identificationModule": {"nctId": "NCT05000001", "briefTitle": "A Phase 3 Study of DRUG-1 in Adults With MDD",
+                           "officialTitle": "A Randomized, Double-Blind, Placebo-Controlled Phase 3 Study"},
+  "statusModule": {"overallStatus": "RECRUITING", "startDateStruct": {"date": "2025-01-15", "type": "ACTUAL"},
+                   "primaryCompletionDateStruct": {"date": "2027-06", "type": "ESTIMATED"},
+                   "completionDateStruct": {"date": "2027-09", "type": "ESTIMATED"},
+                   "lastUpdatePostDateStruct": {"date": "2026-10-02", "type": "ACTUAL"}},
+  "sponsorCollaboratorsModule": {"leadSponsor": {"name": "Acme Bio, Inc.", "class": "INDUSTRY"}},
+  "designModule": {"studyType": "INTERVENTIONAL", "phases": ["PHASE3"],
+                   "enrollmentInfo": {"count": 300, "type": "ESTIMATED"}},
+  "outcomesModule": {"primaryOutcomes": [{"measure": "Change from baseline in MADRS total score",
+                                          "timeFrame": "Baseline to Week 6"}]},
+  "conditionsModule": {"conditions": ["Major Depressive Disorder"]},
+  "armsInterventionsModule": {"armGroups": [{"label": "DRUG-1"}, {"label": "Placebo"}],
+                              "interventions": [{"type": "DRUG", "name": "DRUG-1"}, {"type": "DRUG", "name": "Placebo"}]}
+ },
+ "hasResults": false
+}
