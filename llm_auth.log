@@ -1,0 +1,14 @@
+WIF_RULE_ID: set
+WIF_ORG_ID: set
+WIF_SERVICE_ACCOUNT_ID: not set
+WIF_WORKSPACE_ID: not set
+API_KEY_SECRET: set
+::warning::Workload identity exchange failed: anthropic.lib.credentials._workload.WorkloadIdentityError: Token exchange failed (HTTP 401): {'error': {'type': 'authentication_error', 'message': 'Authentication failed'}} Ensure your federation rule matches your identity token. If your federation rule is scoped to multiple workspaces, set the ANTHROPIC_WORKSPACE_ID environment variable, the 'workspace_id' config key, or the workspace_id= argument. View your authentication events in the Workload identity page of Claude Console for more details. [request_id=req_011Ci4is3fwah228AVGcokjw]
+GitHub token iss: https://token.actions.githubusercontent.com
+GitHub token aud: https://api.anthropic.com
+GitHub token sub: repo:jensadeghi@364570436/biotech-catalyst-agent@1482848636:ref:refs/heads/main
+GitHub token ref: refs/heads/main
+GitHub token repository: jensadeghi/biotech-catalyst-agent
+GitHub token event_name: push
+LLM auth: ANTHROPIC_API_KEY secret
+LLM_AUTH=key
