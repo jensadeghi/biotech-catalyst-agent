@@ -1,0 +1,11 @@
+2026-12-28 18:29:40,461 INFO httpx: HTTP Request: GET https://www.sec.gov/files/company_tickers.json "HTTP/1.1 200 OK"
+2026-12-28 18:29:40,678 INFO httpx: HTTP Request: GET https://clinicaltrials.gov/api/v2/studies?query.spons=Adma+Biologics&pageSize=1000&countTotal=false "HTTP/1.1 200 OK"
+2026-12-28 18:29:41,679 INFO httpx: HTTP Request: GET https://clinicaltrials.gov/api/v2/studies?query.spons=Alnylam+Pharmaceuticals&pageSize=1000&countTotal=false "HTTP/1.1 200 OK"
+2026-12-28 18:29:42,690 INFO httpx: HTTP Request: GET https://clinicaltrials.gov/api/v2/studies?query.spons=Argenx&pageSize=1000&countTotal=false "HTTP/1.1 200 OK"
+2026-12-28 18:29:43,664 INFO httpx: HTTP Request: GET https://clinicaltrials.gov/api/v2/studies?query.spons=Axsome+Therapeutics&pageSize=1000&countTotal=false "HTTP/1.1 200 OK"
+2026-12-28 18:29:44,923 INFO httpx: HTTP Request: GET https://clinicaltrials.gov/api/v2/studies?query.spons=Boston+Scientific&pageSize=1000&countTotal=false "HTTP/1.1 200 OK"
+2026-12-28 18:29:45,817 INFO httpx: HTTP Request: GET https://clinicaltrials.gov/api/v2/studies?query.spons=Penumbra&pageSize=1000&countTotal=false "HTTP/1.1 200 OK"
+2026-12-28 18:29:46,838 INFO httpx: HTTP Request: GET https://clinicaltrials.gov/api/v2/studies?query.spons=Glaukos&pageSize=1000&countTotal=false "HTTP/1.1 200 OK"
+2026-12-28 18:29:47,837 INFO httpx: HTTP Request: GET https://clinicaltrials.gov/api/v2/studies?query.spons=Mannkind&pageSize=1000&countTotal=false "HTTP/1.1 200 OK"
+2026-12-28 18:29:48,821 INFO httpx: HTTP Request: GET https://clinicaltrials.gov/api/v2/studies?query.spons=Pulse+Biosciences&pageSize=1000&countTotal=false "HTTP/1.1 200 OK"
+Wrote /home/runner/work/biotech-catalyst-agent/biotech-catalyst-agent/sponsors.yaml (8 companies, 0 with no accepted sponsor: )
