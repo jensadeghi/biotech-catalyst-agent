@@ -1,4 +1,4 @@
-"""Command line: `catalyst-agent run | bootstrap | mcp`."""
+"""Command line: `catalyst-agent run | bootstrap | format | page | mcp`."""
 
 from __future__ import annotations
 
@@ -57,6 +57,15 @@ def _format(args) -> int:
     return 0
 
 
+def _page(args) -> int:
+    from pathlib import Path
+    from .page import build
+
+    stats = build(Path(args.calendar), Path(args.out), Path(args.updates) if args.updates else None)
+    print(f"wrote {args.out}: " + ", ".join(f"{k} {v}" for k, v in stats.items()))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     load_dotenv()
     p = argparse.ArgumentParser(prog="catalyst-agent", description="Healthcare catalyst tracker")
@@ -76,6 +85,11 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--calendar", default="outputs/calendar.json")
     f.add_argument("--out", default="outputs/catalysts_by_type.md")
     f.set_defaults(fn=_format)
+    g = sub.add_parser("page", help="Build the web page with stock charts on ticker hover (fetches prices, no model calls)")
+    g.add_argument("--calendar", default="outputs/calendar.json")
+    g.add_argument("--updates", help="YAML list of later news to flag on the page (see updates.yaml)")
+    g.add_argument("--out", default="outputs/page", help="Folder for index.html, catalysts.json and prices.json")
+    g.set_defaults(fn=_page)
     m = sub.add_parser("mcp", help="Serve get_catalysts, get_changes and get_trial over stdio")
     m.set_defaults(fn=_mcp)
     args = p.parse_args(argv)

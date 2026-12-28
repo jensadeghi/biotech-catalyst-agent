@@ -51,6 +51,30 @@ pubmed:
   requests_per_second: 2          # NCBI allows 3/s without a key; 2 leaves headroom (429s seen at 3)
   # Only trials whose primary completion has passed are checked for publications.
 
+prices:
+  # Daily closes for the hover charts on the catalyst page. Yahoo Finance's chart endpoint is free but unofficial.
+  requests_per_second: 2          # 429s seen at 5
+  range: 1y
+  # Names whose watchlist entry is not their market symbol. UCB and CSL matter most: on US exchanges those symbols
+  # belong to unrelated companies (United Community Banks, Carlisle).
+  symbols:
+    Akeso: 9926.HK
+    CSL: CSL.AX
+    Daiichi: 4568.T
+    Dizal: 688192.SS
+    Duality Bio: 9606.HK
+    Eisai: 4523.T
+    Galderma: GALD.SW
+    Kailera: KLRA
+    Kelun-Biotech: 6990.HK
+    LB Pharma: LBRX
+    MiniMed: MMED
+    OTSKY: OTSKY
+    Roche: RHHBY
+    Siemens Healthineers: SHL.DE
+    UCB: UCB.BR
+    ZEAL: ZEAL.CO
+
 paths:
   snapshots: data/snapshots
   cache: data/cache
