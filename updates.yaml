@@ -1,0 +1,33 @@
+# News since the last full run, from the Monday updates. The page lists these and flags the rows they overtake.
+# `replaces` holds the start of each overtaken row's title. Clear the list after the next full run.
+updates:
+- ticker: PRAX
+  date: 2026-12-16
+  text: FDA issued a complete response letter for relutrigine, so the Dec 27 PDUFA date no longer applies.
+  url: https://www.sec.gov/Archives/edgar/data/1689548/000168954826000099/prax-20261215.htm
+  replaces: [Relutrigine PDUFA date]
+- ticker: PRAX
+  date: 2026-12-21
+  text: EMERALD unblinding is now expected in Q1 2027. Earlier guidance was Q4 2026.
+  url: https://www.sec.gov/Archives/edgar/data/1689548/000168954826000101/prax-20261221.htm
+  replaces: [EMERALD topline]
+- ticker: RLMD
+  date: 2026-12-23
+  text: NDV-01 IND submitted. The sepranolone IND missed its year-end target, with new timing due in 1Q27.
+  url: https://www.sec.gov/Archives/edgar/data/1553643/000121390026132586/ea031645901ex99-1.htm
+  replaces: [NDV-01 IND, Sepranolone IND]
+- ticker: MLYS
+  date: 2026-12-21
+  text: FDA approved Lohypto (lorundrostat) for hypertension, ahead of the Dec 22 PDUFA date.
+  url: https://ir.mineralystx.com/news-events/press-releases/detail/132/fda-approves-mineralys-therapeutics-lohypto
+  replaces: [FDA PDUFA target action date for lorundrostat]
+- ticker: XENE
+  date: 2026-12-16
+  text: Phase 3 X-NOVA2 in depression met its primary endpoint.
+  url: https://investor.xenon-pharma.com/news-releases/news-release-details/xenon-announces-positive-topline-data-phase-3-x-nova2-trial
+  replaces: [X-NOVA2 Phase 3 topline]
+- ticker: CORT
+  date: 2026-12-11
+  text: FDA extended the relacorilant review for Cushing's syndrome. The PDUFA date is now March 17, 2027.
+  url: https://ir.corcept.com/news-releases/news-release-details/corcept-receives-extension-fda-review-period-its-new-drug
+  replaces: [Relacorilant Cushing's syndrome NDA PDUFA]

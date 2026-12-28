@@ -64,6 +64,8 @@ class Http:
             if not ua:
                 raise RuntimeError("SEC_USER_AGENT is not set. SEC asks for 'Name contact@example.com'.")
             return {"User-Agent": ua, "Accept-Encoding": "gzip, deflate"}
+        if host.endswith("yahoo.com"):
+            return {"User-Agent": "catalyst-agent/0.1"}
         return {}
 
     def get(self, url: str, params: dict | None = None, *, cache: bool = False, allow_404: bool = False,

@@ -72,6 +72,7 @@ The tables below are from an earlier run on 4 December 2026 over eight of the ti
 | --- | --- |
 | `outputs/calendar.md` | Company-guided catalysts by month (with the quote and link), trials needing attention, and registry-implied readouts for the next 24 months |
 | `outputs/catalysts_by_type.md` | The same catalysts grouped by type: FDA decisions, other regulatory decisions, submissions, Phase 3 / Phase 2 / Phase 1 readouts, enrollment, trial starts, launches. Rebuild from an existing run at no cost with `catalyst-agent format --calendar outputs/calendar.json` |
+| `outputs/page/` | A web page of the same catalysts by type, with a one-year stock chart when you hover over a ticker. Built on request with `catalyst-agent page` |
 | `outputs/calendar.json` | The same data, machine-readable |
 | `outputs/changes.md` | Everything that changed since the previous run, grouped by severity |
 | `outputs/run_report.md` | Counts, HTTP requests per host, LLM tokens and spend, and items that need a human look |
@@ -140,9 +141,12 @@ catalyst-agent bootstrap                 # once: resolve tickers and write spons
 catalyst-agent run                       # full run over the watchlist
 catalyst-agent run --tickers PLSE,MNKD   # a subset
 catalyst-agent run --no-llm              # registry, SEC and FDA only
+catalyst-agent page --updates updates.yaml   # web page with stock charts; no model calls
 catalyst-agent mcp                       # MCP server over stdio
 pytest                                   # tests
 ```
+
+The page loads its data from two files next to it, so view it through a server: `python -m http.server -d outputs/page`. Its prices are daily closes from Yahoo Finance's unofficial chart endpoint, saved when the page is built; rebuild to refresh them. `config.yaml` maps names whose watchlist entry is not their market symbol. `updates.yaml` lists news since the last full run, which the page flags on the rows it overtakes.
 
 To use the MCP server from Claude Desktop or Claude Code, add:
 
